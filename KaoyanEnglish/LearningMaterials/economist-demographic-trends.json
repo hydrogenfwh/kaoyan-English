@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "package_id": "0c7db59a-9742-4430-b025-a12df455016b",
+  "created_at": "2026-11-27T15:01:24Z",
+  "sources": [
+    {
+      "id": "77e6b381-94a4-42ff-95c8-6c64425153d3",
+      "title": "theeconomist · 用户提供的截图"
+    }
+  ],
+  "articles": [
+    {
+      "id": "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6",
+      "title": "The rich world’s sexual recession is getting worse",
+      "theme": "社会与人口",
+      "source_id": "77e6b381-94a4-42ff-95c8-6c64425153d3",
+      "kind": "original",
+      "body": "Adults aged 25-34 who have never had sex, %\nMen / Women\nJapan / US / Britain\nSource: National statistics\n\nAn activity hard-wired into human behaviour by evolution appears to be losing some of its allure.\n\nAcross the rich world, people are having sex less often than used to. A growing share of the population is having none at all, particularly young adults, as this chart shows.\n\nSmartphones, streaming services, pornography and masturbation all get blamed for the decline in sexual activity.\n\nYet there is little evidence for such theories. Tap the link in our bio to learn why the reasons behind the rich world’s limp libido are more complex."
+    },
+    {
+      "id": "998d593b-05d1-439a-94a5-bb9642cfaa44",
+      "title": "What Can a Trend Chart Establish?",
+      "theme": "社会与人口",
+      "source_id": "77e6b381-94a4-42ff-95c8-6c64425153d3",
+      "original_article_id": "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6",
+      "kind": "adapted",
+      "body": "A post about changing sexual behaviour makes a broad claim about frequency. Its chart asks a narrower question. It tracks the share of adults aged 25–34 who have never had sex in Japan, Britain and the United States. Japan ends above the other two countries in both panels. Even if the share rises, the chart tells us nothing about changes in frequency among adults who have had sex.\n\nOne tempting explanation points to the spread of smartphones. Yet the chart contains no measure of phone use. To assess that explanation, researchers would need evidence linking differences in exposure to differences in behaviour while accounting for other plausible influences."
+    }
+  ],
+  "questions": [
+    {
+      "id": "646af151-aafe-4673-913c-1001faf3c325",
+      "article_id": "998d593b-05d1-439a-94a5-bb9642cfaa44",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "Which finding could coexist with the rise shown in the chart?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The chart covers all age groups."
+        },
+        {
+          "id": "B",
+          "text": "Sexually experienced adults had sex just as often as before."
+        },
+        {
+          "id": "C",
+          "text": "Japan ended below Britain in both panels."
+        },
+        {
+          "id": "D",
+          "text": "The chart measured changes in phone use."
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "指标衡量从未有过性行为的人口占比，无法据此判断已有性经历人群的行为频率。",
+      "evidence": "the chart tells us nothing about changes in frequency among adults who have had sex.",
+      "difficulty": 4,
+      "distractor_analysis": {
+        "A": "调查对象限于25至34岁。",
+        "C": "日本的末值在两组中均高于英国。",
+        "D": "图中没有手机使用数据。"
+      }
+    },
+    {
+      "id": "7e84ef28-027b-4bce-acf7-a39466a01079",
+      "article_id": "998d593b-05d1-439a-94a5-bb9642cfaa44",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "Why does the author mention differences in exposure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To identify the country with the most phones."
+        },
+        {
+          "id": "B",
+          "text": "To explain how the survey selected its age group."
+        },
+        {
+          "id": "C",
+          "text": "To specify evidence needed to evaluate a proposed cause."
+        },
+        {
+          "id": "D",
+          "text": "To show that the explanation has already been tested."
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "第二段先指出图表缺少手机使用数据，再说明检验这一解释还需要比较不同接触程度下的行为，并考虑其他因素。",
+      "evidence": "researchers would need evidence linking differences in exposure to differences in behaviour",
+      "difficulty": 4,
+      "distractor_analysis": {
+        "A": "作者讨论的是检验因果解释所需的数据，没有比较手机数量。",
+        "B": "接触程度指手机使用情况，与年龄组的选择无关。",
+        "D": "would need 表明还需要这样的证据。"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "f07765c6-6e2e-4841-a970-eb2a5c4eeeae",
+      "expression": "allure",
+      "lemma": "allure",
+      "part_of_speech": "noun",
+      "phonetic": "/əˈlʊə/",
+      "english_definition": "the quality that makes something attractive or tempting",
+      "meaning": "吸引力，诱惑力",
+      "source_article_ids": [
+        "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6"
+      ],
+      "original_sentence": "An activity hard-wired into human behaviour by evolution appears to be losing some of its allure.",
+      "difficulty": 4,
+      "topics": [
+        "社会与人口"
+      ],
+      "sentence_translation": "一种经演化而根植于人类行为的活动，似乎正在失去部分吸引力。"
+    },
+    {
+      "id": "e42fb8a7-5442-4eca-a9a0-4c1dce631951",
+      "expression": "hard-wired",
+      "lemma": "hard-wired",
+      "part_of_speech": "adjective",
+      "phonetic": "/ˌhɑːdˈwaɪəd/",
+      "english_definition": "built into the way an organism functions",
+      "meaning": "（行为倾向）先天固有的",
+      "source_article_ids": [
+        "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6"
+      ],
+      "original_sentence": "An activity hard-wired into human behaviour by evolution appears to be losing some of its allure.",
+      "difficulty": 4,
+      "topics": [
+        "社会与人口"
+      ],
+      "sentence_translation": "一种经演化而根植于人类行为的活动，似乎正在失去部分吸引力。"
+    },
+    {
+      "id": "f0f15ecd-1c53-448b-a56c-59deaef46739",
+      "expression": "accounting for",
+      "lemma": "account for",
+      "part_of_speech": "phrasal verb",
+      "phonetic": "/əˈkaʊnt fɔː/",
+      "english_definition": "to take a relevant factor into consideration",
+      "meaning": "将……纳入考量（此处指研究中控制其他可能因素）",
+      "original_sentence": "To assess that explanation, researchers would need evidence linking differences in exposure to differences in behaviour while accounting for other plausible influences.",
+      "sentence_translation": "要评估这一解释，研究者需要证据把接触程度的差异与行为差异联系起来，同时考虑其他可能的影响因素。",
+      "source_article_ids": [
+        "998d593b-05d1-439a-94a5-bb9642cfaa44"
+      ],
+      "difficulty": 4,
+      "topics": [
+        "社会与人口"
+      ]
+    }
+  ],
+  "writing_expressions": [
+    {
+      "id": "f818f84e-d93b-4bf4-bbc4-b656df348067",
+      "expression": "there is little evidence for such theories",
+      "meaning": "指出上文提出的解释缺乏实证支持",
+      "source_article_ids": [
+        "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6"
+      ],
+      "topics": [
+        "社会与人口"
+      ],
+      "original_sentence": "Yet there is little evidence for such theories. Tap the link in our bio to learn why the reasons behind the rich world’s limp libido are more complex.",
+      "essay_sentence": "Heavy workloads are often blamed for low participation, yet there is little evidence for this explanation in the survey.",
+      "translation": "人们常把参与率低归因于工作负担重，但这份调查几乎没有提供支持这一解释的证据。"
+    }
+  ]
+}

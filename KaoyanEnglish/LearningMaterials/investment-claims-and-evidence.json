@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-27T15:01:24Z",
+  "package_id": "dc2c3303-bfa6-4664-b24c-68a41a0a2214",
+  "sources": [
+    {
+      "id": "d1193309-b4ec-45a8-b0ca-6d1ad52cf43e",
+      "title": "burrytracker · 用户提供的截图",
+      "note": "原帖含商业推广。金额、占比、资金流向和法律判断均为发帖者说法，截图未附原始统计或具体法规，亦未标明“this year”对应年份。"
+    }
+  ],
+  "articles": [
+    {
+      "id": "fe9395bc-d9fe-4e34-b9e1-ddb53c85f120",
+      "title": "BlackRock seems to be funding China's military with your money",
+      "kind": "original",
+      "source_id": "d1193309-b4ec-45a8-b0ca-6d1ad52cf43e",
+      "theme": "经济与社会",
+      "body": "Your 401(k) might be helping fund China’s military, and it’s legal.\n\nIn 2020, the U.S. banned Americans from investing in a list of Chinese military companies. This year, 8.8 billion dollars still made it to them anyway.\n\nThe ban only covers the exact company name on the list. So when a banned company like SenseTime has a parent or joint venture under a different name, investors just buy that one instead.\n\nFive firms are behind 61% of the money: BlackRock, HSBC, Invesco, Vanguard and Intesa Sanpaolo. BlackRock mostly runs index funds, so if one of these sister companies sits in the index, BlackRock holds it automatically and collects its fee either way.\n\nYou don’t have to let BlackRock decide where your money goes. Thousands of Americans pick their own strategies on Autopilot.\n\n“Autopilot” refers to Autopilot Holdings Corp and Autopilot Advisers, LLC, an SEC-registered investment adviser. Information is provided by Autopilot for educational and illustrative purposes only. View important info at joinautopilot.com/disclaimer."
+    },
+    {
+      "id": "953bfc20-4023-48ae-9a6a-2fa4b81a68d3",
+      "title": "From a Portfolio Entry to a Headline",
+      "kind": "adapted",
+      "source_id": "d1193309-b4ec-45a8-b0ca-6d1ad52cf43e",
+      "original_article_id": "fe9395bc-d9fe-4e34-b9e1-ddb53c85f120",
+      "theme": "经济与社会",
+      "body": "A social-media post invites readers to trace a line from their retirement savings to military spending abroad. It names several fund managers and quotes a precise percentage. The figures give the story an air of authority. But what, exactly, would an investor have to establish before accepting its conclusion?\n\nConsider a fund that tracks an index. The appearance of a company in its portfolio may follow from a rule about which shares the fund must hold. A list of holdings can help establish exposure to a company. On its own, it tells us little about where the proceeds of a particular transaction went. The distinction matters when a headline turns a portfolio entry into a claim about the ultimate recipient of the money.\n\nThe post ends by inviting readers to choose a different investment service. That invitation gives readers a reason to examine how the evidence was selected. It settles neither the accuracy of the figures nor the question of who received the money. Both questions require records that can be checked independently of the sales pitch."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "d020d5c6-4fe0-4fda-a394-f5645c4fc114",
+      "expression": "parent",
+      "lemma": "parent",
+      "part_of_speech": "noun",
+      "phonetic": "/ˈpeərənt/",
+      "english_definition": "a company that controls another company",
+      "meaning": "母公司",
+      "original_sentence": "So when a banned company like SenseTime has a parent or joint venture under a different name, investors just buy that one instead.",
+      "sentence_translation": "原帖声称，如果像商汤这样被其称为受限的企业有名称不同的母公司或合资企业，投资者便转而买入后者。",
+      "source_article_ids": [
+        "fe9395bc-d9fe-4e34-b9e1-ddb53c85f120"
+      ],
+      "difficulty": 4,
+      "topics": [
+        "经济与社会"
+      ]
+    },
+    {
+      "id": "1504de19-c60a-4d63-b035-bb79eea81aa1",
+      "expression": "joint venture",
+      "lemma": "joint venture",
+      "part_of_speech": "noun",
+      "phonetic": "/ˌdʒɔɪnt ˈventʃə/",
+      "english_definition": "a business undertaking shared by two or more parties",
+      "meaning": "合资企业；合营项目",
+      "original_sentence": "So when a banned company like SenseTime has a parent or joint venture under a different name, investors just buy that one instead.",
+      "sentence_translation": "原帖声称，如果像商汤这样被其称为受限的企业有名称不同的母公司或合资企业，投资者便转而买入后者。",
+      "source_article_ids": [
+        "fe9395bc-d9fe-4e34-b9e1-ddb53c85f120"
+      ],
+      "difficulty": 4,
+      "topics": [
+        "经济与社会"
+      ]
+    },
+    {
+      "id": "486011d3-9461-4a3c-a9cc-513e62531b6f",
+      "expression": "proceeds",
+      "lemma": "proceeds",
+      "part_of_speech": "plural noun",
+      "phonetic": "/ˈprəʊsiːdz/",
+      "english_definition": "money received from a sale or other transaction",
+      "meaning": "交易所得款项",
+      "original_sentence": "On its own, it tells us little about where the proceeds of a particular transaction went.",
+      "sentence_translation": "单凭持仓清单，很难判断某笔交易的款项流向了哪里。",
+      "source_article_ids": [
+        "953bfc20-4023-48ae-9a6a-2fa4b81a68d3"
+      ],
+      "difficulty": 4,
+      "topics": [
+        "经济与社会"
+      ]
+    },
+    {
+      "id": "0e60c243-94cd-4555-9ff6-7ea95c9ed843",
+      "expression": "establish",
+      "lemma": "establish",
+      "part_of_speech": "verb",
+      "phonetic": "/ɪˈstæblɪʃ/",
+      "english_definition": "to demonstrate something on the basis of evidence",
+      "meaning": "证实，查明",
+      "original_sentence": "A list of holdings can help establish exposure to a company.",
+      "sentence_translation": "持仓清单可以帮助确认基金对某家公司的投资敞口。",
+      "source_article_ids": [
+        "953bfc20-4023-48ae-9a6a-2fa4b81a68d3"
+      ],
+      "difficulty": 4,
+      "topics": [
+        "经济与社会"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "9fe48074-2f0e-4a64-99c2-c026d710f316",
+      "article_id": "953bfc20-4023-48ae-9a6a-2fa4b81a68d3",
+      "stem": "Which step in the reasoning behind the headline does the author question?",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inferring a fund’s holdings from its portfolio records."
+        },
+        {
+          "id": "B",
+          "text": "Inferring the final destination of money from a fund’s holdings."
+        },
+        {
+          "id": "C",
+          "text": "Using a fund’s rules to explain its selection of shares."
+        },
+        {
+          "id": "D",
+          "text": "Checking a percentage against independent records."
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "作者承认清单可证实持仓，却质疑从持仓跳到最终收款人的推断。",
+      "evidence": "On its own, it tells us little about where the proceeds of a particular transaction went.",
+      "distractor_analysis": {
+        "A": "文中认可清单对确认持仓的价值。",
+        "C": "指数规则正是作者给出的合理解释。",
+        "D": "作者主张独立核查。"
+      },
+      "difficulty": 4
+    },
+    {
+      "id": "135a4af5-e4a1-43bb-b0b8-c7b90e6021c2",
+      "article_id": "953bfc20-4023-48ae-9a6a-2fa4b81a68d3",
+      "stem": "What is the function of the reference to the investment service in the final paragraph?",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "options": [
+        {
+          "id": "A",
+          "text": "It supplies a second source for the percentage."
+        },
+        {
+          "id": "B",
+          "text": "It identifies the recipient of the transaction proceeds."
+        },
+        {
+          "id": "C",
+          "text": "It shows why the figures should be rejected outright."
+        },
+        {
+          "id": "D",
+          "text": "It explains why the selection of evidence deserves scrutiny."
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "推广动机可能影响取材，因此需要审视证据，但不能据此判定数字真假。",
+      "evidence": "That invitation gives readers a reason to examine how the evidence was selected.",
+      "distractor_analysis": {
+        "A": "服务推广没有提供第二个数据来源。",
+        "B": "推广对象不能据此认定为该交易的收款人。",
+        "C": "作者明确保留对数字真实性的判断。"
+      },
+      "difficulty": 4
+    }
+  ],
+  "writing_expressions": [
+    {
+      "id": "411ddb49-f3f6-4a52-b59d-680bf890fb1d",
+      "expression": "On its own, it tells us little about",
+      "meaning": "单凭这一点，我们很难判断……（限定单一证据的解释力）",
+      "original_sentence": "On its own, it tells us little about where the proceeds of a particular transaction went.",
+      "source_article_ids": [
+        "953bfc20-4023-48ae-9a6a-2fa4b81a68d3"
+      ],
+      "topics": [
+        "经济与社会",
+        "教育与人才培养"
+      ],
+      "essay_sentence": "A completion rate measures attendance over time. On its own, it tells us little about whether students can apply what they have learned.",
+      "translation": "结课率反映学生坚持上课的情况。单凭这一指标，很难判断学生能否学以致用。"
+    }
+  ]
+}
