@@ -1,6 +1,7 @@
 项目根目录：/Users/hydrogen/Documents/ChatGPT/帖子整理/KaoyanEnglish
 
 交付源码及文档（不含本地备份和构建产物）：
+
 .gitignore
 FILE_MANIFEST.txt
 KaoyanEnglish.xcodeproj/project.pbxproj
@@ -12,6 +13,7 @@ KaoyanEnglish/Models/LearningModels.swift
 KaoyanEnglish/Models/QuestionSession.swift
 KaoyanEnglish/Models/ReadingMatches.swift
 KaoyanEnglish/Models/VocabularyGrouping.swift
+KaoyanEnglish/Resources/78b8fe73-c2d7-4dca-8e9f-ed5a317923e6.png
 KaoyanEnglish/Resources/learning-package.schema.json
 KaoyanEnglish/Resources/prepared-media-literacy.json
 KaoyanEnglish/Resources/prepared-technology.json
@@ -40,14 +42,20 @@ KaoyanEnglishTests/DictionaryRevisionTests.swift
 KaoyanEnglishTests/ImportTests.swift
 KaoyanEnglishTests/IntegrationSafetyTests.swift
 KaoyanEnglishTests/ReadingMatchesTests.swift
+LearningMaterials/ai-ordinary-moments-6bccc736.json
 LearningMaterials/create_technology_package.py
+LearningMaterials/economist-demographic-trends.json
+LearningMaterials/investment-claims-and-evidence.json
+LearningMaterials/media-literacy-infidelity.json
 LearningMaterials/media-literacy-study-package.json
+LearningMaterials/society-and-ai-reading-package.json
 LearningMaterials/technology-study-package.json
+LearningMaterials/tooth-regeneration-7406375b.json
+LearningMaterials/学习资料整理偏好.md
 Package.swift
 README.md
 Support/generate_project.py
 Support/generate_resources.py
 Support/test.sh
 VALIDATION.md
-
 共 48 个文件。

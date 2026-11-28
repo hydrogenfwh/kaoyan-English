@@ -25,6 +25,7 @@ struct Article: Codable, Identifiable, Equatable {
     var kind: ArticleKind
     var sourceId: String? = nil
     var originalArticleId: String? = nil
+    var imageBase64: String? = nil
     var theme: String? = nil
     var createdAt: String? = nil
 }
@@ -168,6 +169,7 @@ struct LibrarySnapshot {
     var vocabulary: [Vocabulary] = []
     var questions: [Question] = []
     var writing: [WritingExpression] = []
+    var masteredKeys: Set<String> = []
     var favoriteVocabulary: Set<String> = []
     var favoriteWriting: Set<String> = []
     var history: [ImportReport] = []

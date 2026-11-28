@@ -202,7 +202,7 @@ final class DictionaryRevisionTests: StoreTestCase {
         XCTAssertEqual(snapshot.attempts.map(\.id), [attempt.id])
         XCTAssertEqual(snapshot.history.count, 1)
         XCTAssertEqual(try store.db.rows("SELECT entity_id FROM vocab.record_aliases WHERE alias_id=?", [aliasId]).first?["entity_id"], saved.id)
-        XCTAssertEqual(try store.db.rows("PRAGMA vocab.user_version").first?["user_version"], "2")
+        XCTAssertEqual(try store.db.rows("PRAGMA vocab.user_version").first?["user_version"], String(DatabaseSchema.version))
         XCTAssertEqual(try store.db.rows("SELECT count(*) AS n FROM vocab.vocabulary").first?["n"], "1", "Legacy archive is retained.")
         try store.checkIntegrity()
     }

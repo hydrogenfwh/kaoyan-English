@@ -1,7 +1,7 @@
 import Foundation
 
 enum DatabaseSchema {
-    static let version = 2
+    static let version = 3
     static let files = [("main", "questions.sqlite"), ("vocab", "vocabulary.sqlite"), ("writing", "writing.sqlite")]
     static func migrate(_ db: SQLiteConnection) throws {
         for (schema, _) in files {
@@ -41,6 +41,7 @@ enum DatabaseSchema {
                 try db.execute("INSERT INTO vocab.record_article_links SELECT * FROM vocab.article_links")
                 try db.execute("INSERT INTO vocab.record_topics SELECT * FROM vocab.topics")
             }
+            try db.execute("CREATE TABLE IF NOT EXISTS main.mastered (item_key TEXT PRIMARY KEY)")
             for (schema, _) in files { try db.execute("PRAGMA \(schema).user_version = \(version)") }
         }
     }

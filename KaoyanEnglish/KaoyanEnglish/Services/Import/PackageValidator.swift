@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 
 enum PackageValidator {
     static let maximumBytes = 20 * 1024 * 1024
@@ -14,6 +15,14 @@ enum PackageValidator {
             }
             throw LibraryError.validation([detail])
         }
+    }
+    private static func validImage(_ encoded: String) -> Bool {
+        guard encoded.utf8.count <= 4 * 1024 * 1024,
+              let data = Data(base64Encoded: encoded),
+              let image = CGImageSourceCreateWithData(data as CFData, nil),
+              let type = CGImageSourceGetType(image) as String?,
+              ["public.png", "public.jpeg"].contains(type) else { return false }
+        return CGImageSourceCopyPropertiesAtIndex(image, 0, nil) != nil
     }
     private static func path(_ keys: [CodingKey]) -> String { "$" + keys.map { "." + $0.stringValue }.joined() }
     static func validate(_ package: LearningPackage, existing: LibrarySnapshot) throws {
@@ -43,6 +52,10 @@ enum PackageValidator {
         }
         for a in package.articles {
             nonempty(a.title, "文章 \(a.id).title"); nonempty(a.body, "文章 \(a.id).body"); date(a.createdAt, "文章创建时间")
+            if let image = a.imageBase64 {
+                require(a.kind == .original && validImage(image),
+                        "仅原文可附图，图片须为 PNG 或 JPEG 的 Base64，解码后不超过 3 MB")
+            }
             if let s = a.sourceId { require(sourceIds.contains(s), "文章 \(a.id) 的来源不存在") }
             if a.kind == .adapted { require(a.originalArticleId != nil, "改编文章 \(a.id) 必须关联原始文章") }
             if let original = a.originalArticleId {

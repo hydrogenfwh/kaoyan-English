@@ -8,7 +8,7 @@ struct WritingListView: View {
     @State private var creating = false
     private var filtered: [WritingExpression] {
         model.snapshot.writing.filter {
-            (search.isEmpty || TextKey.normalize($0.expression + " " + $0.meaning).contains(TextKey.normalize(search))) &&
+            !model.snapshot.masteredKeys.contains("writing:" + $0.id) && (search.isEmpty || TextKey.normalize($0.expression + " " + $0.meaning).contains(TextKey.normalize(search))) &&
             (topic.isEmpty || ($0.topics ?? []).contains(topic)) && (!favoritesOnly || model.snapshot.favoriteWriting.contains($0.id))
         }
     }
@@ -56,6 +56,7 @@ struct WritingDetailView: View {
                     DetailSection(title: "作文改写例句", text: value.essaySentence, secondary: value.translation)
                     DetailSection(title: "可替换表达", text: value.alternatives?.joined(separator: "\n"))
                     DetailSection(title: "使用注意事项", text: value.usageNotes)
+                    MasteryButton(key: "writing:" + value.id)
                     OriginalArticleLinks(ids: value.sourceArticleIds)
                     Section { Button("删除表达", role: .destructive) { deleting = true } }
                 }.navigationTitle("表达详情").navigationBarTitleDisplayMode(.inline)

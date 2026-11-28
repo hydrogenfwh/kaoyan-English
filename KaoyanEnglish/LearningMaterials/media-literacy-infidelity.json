@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "package_id": "00477487-d361-48dc-b826-3388ea0123de",
+  "created_at": "2026-11-28T10:00:00Z",
+  "sources": [
+    {
+      "id": "a1f19111-34c7-424f-b91b-9519791ea680",
+      "title": "用户提供的社交媒体截图",
+      "note": "涉及真实人物的个人指控未经独立核实，仅用于英语学习。"
+    }
+  ],
+  "articles": [
+    {
+      "id": "05fd9d62-e391-432e-9690-7b978c8e5ab8",
+      "title": "Social Media Reports and Unverified Allegations",
+      "kind": "original",
+      "source_id": "a1f19111-34c7-424f-b91b-9519791ea680",
+      "theme": "媒体与信息传播",
+      "body": "Huang admitted to marital infidelity in a company-wide email, apologizing to his family and employees. Reports linked the controversy to Alice Huang, a former executive at Singapore-based Megaspeed, whom U.S. intelligence officials reportedly suspected of having Chinese intelligence connections. The allegations remain unproven.\n\nAs edited photos, AI comparisons, and memes spread across X, NVIDIA's board has launched an independent investigation. The company says it has no evidence that sensitive information was compromised and continues to support Huang's leadership."
+    }
+  ],
+  "questions": [],
+  "writing_expressions": [],
+  "vocabulary": [
+    {
+      "id": "8d6f38d7-e939-48b5-b5b8-758e25120141",
+      "expression": "infidelity",
+      "lemma": "infidelity",
+      "part_of_speech": "noun",
+      "phonetic": "/ˌɪnfɪˈdeləti/",
+      "english_definition": "the act of being sexually unfaithful to a partner",
+      "meaning": "（对伴侣的）不忠；婚外情",
+      "source_article_ids": [
+        "05fd9d62-e391-432e-9690-7b978c8e5ab8"
+      ],
+      "original_sentence": "Huang admitted to marital infidelity in a company-wide email, apologizing to his family and employees.",
+      "sentence_translation": "据原帖所述，黄在发给全公司的一封邮件中承认了婚内不忠，并向家人和员工道歉。",
+      "collocations": [
+        "marital infidelity"
+      ],
+      "difficulty": 4,
+      "topics": [
+        "媒体与信息传播"
+      ]
+    }
+  ]
+}

@@ -143,6 +143,18 @@
             }
           ]
         },
+        "image_base64": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "theme": {
           "anyOf": [
             {

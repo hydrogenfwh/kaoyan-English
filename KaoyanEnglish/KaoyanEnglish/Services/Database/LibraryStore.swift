@@ -34,9 +34,16 @@ final class LibraryStore {
             LibrarySnapshot(sources: try records(Source.self, table: "main.sources"), articles: try records(Article.self, table: "main.articles"),
                             vocabulary: try records(Vocabulary.self, table: "vocab.records"), questions: try records(Question.self, table: "main.questions"),
                             writing: try records(WritingExpression.self, table: "writing.expressions"),
+                            masteredKeys: Set(try db.rows("SELECT item_key FROM main.mastered").compactMap { $0["item_key"] }),
                             favoriteVocabulary: Set(try db.rows("SELECT id FROM vocab.records WHERE favorite = 1").compactMap { $0["id"] }),
                             favoriteWriting: Set(try db.rows("SELECT id FROM writing.expressions WHERE favorite = 1").compactMap { $0["id"] }),
                             history: try records(ImportReport.self, table: "main.import_history"), attempts: try records(AnswerAttempt.self, table: "main.attempts"))
+        }
+    }
+    func setMastered(_ key: String, value: Bool) throws {
+        try synchronized {
+            if value { try db.execute("INSERT OR IGNORE INTO main.mastered VALUES (?)", [key]) }
+            else { try db.execute("DELETE FROM main.mastered WHERE item_key = ?", [key]) }
         }
     }
     func checkIntegrity() throws {

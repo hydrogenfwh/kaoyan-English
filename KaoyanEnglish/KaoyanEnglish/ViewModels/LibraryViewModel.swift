@@ -72,6 +72,7 @@ actor LibraryWorker {
     func save(_ value: Article) throws { try opened().updateArticle(value) }
     func save(_ value: Question) throws { try opened().updateQuestion(value) }
     func submit(_ attempt: AnswerAttempt) throws { try opened().saveAttempt(attempt) }
+    func setMastered(_ key: String, value: Bool) throws { try opened().setMastered(key, value: value) }
     func check() throws { try opened().checkIntegrity() }
     func export(backup: Bool) throws -> URL {
         let store = try opened()

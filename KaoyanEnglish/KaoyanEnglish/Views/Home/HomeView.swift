@@ -11,7 +11,7 @@ struct HomeView: View {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("KAOYAN ENGLISH").font(.caption.weight(.semibold)).tracking(2).foregroundStyle(.teal)
-                    Text("让每一次精读，\n成为长期积累。").font(.title2.bold())
+                    Text("让每一次精读，成为长期积累。").font(.title2.bold())
                     Text("离线知识库 · 词汇 / 阅读 / 写作").font(.subheadline).foregroundStyle(.secondary)
                     Button { importing = true } label: {
                         Label("导入学习资料", systemImage: "square.and.arrow.down").frame(maxWidth: .infinity).padding(.vertical, 6)
@@ -30,25 +30,25 @@ struct HomeView: View {
             if !model.ready && !model.busy {
                 Section { Button("重新打开知识库") { Task { await model.load() } } }
             }
-            Section("最近导入") {
-                if model.snapshot.history.isEmpty {
-                    Text("还没有导入记录。可以先体验内置示例，再导入你的学习资料。").foregroundStyle(.secondary)
-                }
-                ForEach(model.snapshot.history.prefix(5)) { report in
-                    NavigationLink { ImportRecordDetailView(report: report) } label: { ImportHistoryRow(report: report) }
-                        .accessibilityIdentifier("recentImport_\(report.packageId)")
-                }
-                if !model.snapshot.history.isEmpty {
-                    NavigationLink("全部导入记录（\(model.snapshot.history.count)）") { ImportHistoryView() }
-                }
-            }
             Section("数据管理") {
+                DisclosureGroup("最近导入") {
+                    if model.snapshot.history.isEmpty {
+                        Text("暂无导入记录。").foregroundStyle(.secondary)
+                    }
+                    ForEach(model.snapshot.history.prefix(5)) { report in
+                        NavigationLink { ImportRecordDetailView(report: report) } label: { ImportHistoryRow(report: report) }
+                            .accessibilityIdentifier("recentImport_\(report.packageId)")
+                    }
+                    if !model.snapshot.history.isEmpty {
+                        NavigationLink("全部导入记录（\(model.snapshot.history.count)）") { ImportHistoryView() }
+                    }
+                }
                 Button { Task { await model.export(backup: true) } } label: { Label("创建完整备份", systemImage: "externaldrive") }
                 Button { Task { await model.export(backup: false) } } label: { Label("导出学习资料 JSON", systemImage: "square.and.arrow.up") }
                 Button {
                     Task { if await model.perform({ try await model.worker.check() }) { model.message = "三个数据库及跨库文章关联均通过完整性检查。" } }
                 } label: { Label("检查数据完整性", systemImage: "checkmark.shield") }
-                Button { confirmSample = true } label: { Label("导入内置示例", systemImage: "book.closed") }.accessibilityIdentifier("importSample")
+                Button { confirmSample = true } label: { Label("体验示例资料", systemImage: "book.closed") }.accessibilityIdentifier("importSample")
                 Button { Task { await model.importPrepared() } } label: { Label("导入已整理的三篇文章", systemImage: "doc.text") }
                 NavigationLink { ImportHelpView() } label: { Label("资料格式与备份说明", systemImage: "questionmark.circle") }
             }.disabled(model.busy || !model.ready)

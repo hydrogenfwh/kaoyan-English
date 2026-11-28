@@ -43,7 +43,11 @@ struct ArticleDetailView: View {
                     Section {
                         Text(article.title).font(.title2.bold()).textSelection(.enabled)
                         Text("\(article.kind == .adapted ? "改编文章" : "原始文章") · \(ArticleNavigation.category(of: article))").font(.caption).foregroundStyle(.teal)
-                        ReadingTextView(text: article.body)
+                        if article.kind == .original {
+                            OriginalFigure(article: article)
+                        }
+                        ReadingTextView(article: article)
+                            .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 10, trailing: 10))
                     }
                     if let original = article.originalArticleId { OriginalArticleLinks(ids: [original]) }
                     if article.kind == .original {

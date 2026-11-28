@@ -40,3 +40,17 @@ enum ReadingMatches {
         return results
     }
 }
+
+enum ReadingLayout {
+    /// Reflow visual line wraps while retaining the author's paragraph breaks.
+    static func prose(_ body: String) -> String {
+        body.replacingOccurrences(of: "\r\n", with: "\n")
+            .replacingOccurrences(of: "\r", with: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "\\n[ \\t]*\\n+", with: "\n\n", options: .regularExpression)
+            .components(separatedBy: "\n\n")
+            .map { $0.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: " ") }
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n")
+    }
+}

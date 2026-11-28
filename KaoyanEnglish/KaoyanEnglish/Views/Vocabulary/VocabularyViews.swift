@@ -10,6 +10,7 @@ struct VocabularyListView: View {
     private var filtered: [VocabularyEntry] {
         VocabularyGrouping.filteredEntries(model.snapshot.vocabulary, search: search, topic: topic,
             difficulty: difficulty, favoritesOnly: favoritesOnly, favoriteIDs: model.snapshot.favoriteVocabulary)
+            .filter { !model.snapshot.masteredKeys.contains("word:" + $0.id) }
     }
     var body: some View {
         List {
@@ -34,7 +35,9 @@ struct VocabularyListView: View {
                 if filtered.isEmpty { ContentUnavailableView("暂无匹配词汇", systemImage: "character.book.closed", description: Text("从首页导入资料，或调整搜索与筛选条件。")) }
             }
         }.navigationTitle("词汇库").searchable(text: $search, prompt: "搜索原形、原文词形、中英文释义")
-            .toolbar { Button { creating = true } label: { Image(systemName: "plus") }.accessibilityLabel("新增词汇").disabled(model.busy || model.snapshot.articles.isEmpty) }
+            .toolbar {
+                NavigationLink { MasteredLibrary() } label: { Label("已掌握库", systemImage: "checkmark.rectangle.stack") }
+                Button { creating = true } label: { Image(systemName: "plus") }.accessibilityLabel("新增词汇").disabled(model.busy || model.snapshot.articles.isEmpty) }
             .sheet(isPresented: $creating) { VocabularyEditor(initial: Vocabulary(id: UUID().uuidString.lowercased(), expression: "", meaning: "", sourceArticleIds: []), isNew: true) }
     }
 }
@@ -79,6 +82,7 @@ struct VocabularyDetailView: View {
                             }
                         }
                     }
+                    MasteryButton(key: "word:" + entry.id)
                     let related = VocabularyGrouping.related(to: entry, in: entries)
                     Section("同根词") {
                         if related.isEmpty { Text("词库中暂无已确认的同根词。").foregroundStyle(.secondary) }
@@ -210,5 +214,44 @@ struct VocabularyEditor: View {
                     }
                 }
         }.interactiveDismissDisabled(model.busy)
+    }
+}
+
+struct MasteryButton: View {
+    @EnvironmentObject private var model: LibraryViewModel
+    let key: String
+    var body: some View {
+        let mastered = model.snapshot.masteredKeys.contains(key)
+        Button {
+            Task { await model.perform { try await model.worker.setMastered(key, value: !mastered) } }
+        } label: {
+            Label(mastered ? "移回学习库" : "Well-versed · 已掌握", systemImage: mastered ? "arrow.uturn.backward" : "checkmark.circle")
+        }.disabled(model.busy)
+    }
+}
+
+private struct MasteredLibrary: View {
+    @EnvironmentObject private var model: LibraryViewModel
+    var body: some View {
+        let keys = model.snapshot.masteredKeys
+        let words = VocabularyGrouping.entries(model.snapshot.vocabulary).filter { keys.contains("word:" + $0.id) }
+        let expressions = model.snapshot.writing.filter { keys.contains("writing:" + $0.id) }
+        List {
+            if !words.isEmpty {
+                Section("词汇") {
+                    ForEach(words) { entry in
+                        NavigationLink(entry.lemma) { VocabularyDetailView(id: entry.id) }
+                    }
+                }
+            }
+            if !expressions.isEmpty {
+                Section("写作表达") {
+                    ForEach(expressions) { entry in
+                        NavigationLink(entry.expression) { WritingDetailView(id: entry.id) }
+                    }
+                }
+            }
+            if words.isEmpty && expressions.isEmpty { ContentUnavailableView("暂无已掌握条目", systemImage: "checkmark.circle") }
+        }.navigationTitle("已掌握库")
     }
 }
