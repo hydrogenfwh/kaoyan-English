@@ -82,7 +82,6 @@ struct VocabularyDetailView: View {
                             }
                         }
                     }
-                    MasteryButton(key: "word:" + entry.id)
                     let related = VocabularyGrouping.related(to: entry, in: entries)
                     Section("同根词") {
                         if related.isEmpty { Text("词库中暂无已确认的同根词。").foregroundStyle(.secondary) }
@@ -101,6 +100,7 @@ struct VocabularyDetailView: View {
                         Task { await model.favoriteVocabulary(ids: entry.records.map(\.id), value: !entry.isFavorite(model.snapshot.favoriteVocabulary)) }
                     } label: { Image(systemName: entry.isFavorite(model.snapshot.favoriteVocabulary) ? "star.fill" : "star") }
                         .accessibilityLabel(entry.isFavorite(model.snapshot.favoriteVocabulary) ? "取消收藏词条" : "收藏词条").disabled(model.busy)
+                    MasteryButton(key: "word:" + entry.id)
                 }
                 .onAppear { resolvedEntryID = entry.id }
             } else { ContentUnavailableView("此词条已没有词义记录", systemImage: "book") }
@@ -225,8 +225,23 @@ struct MasteryButton: View {
         Button {
             Task { await model.perform { try await model.worker.setMastered(key, value: !mastered) } }
         } label: {
-            Label(mastered ? "移回学习库" : "Well-versed · 已掌握", systemImage: mastered ? "arrow.uturn.backward" : "checkmark.circle")
-        }.disabled(model.busy)
+            ZStack {
+                let letters = Array("WELL-VERSED")
+                ForEach(letters.indices, id: \.self) { index in
+                    Text(String(letters[index]))
+                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                        .fixedSize()
+                        .offset(y: -14)
+                        .rotationEffect(.degrees(360 * Double(index) / Double(letters.count)))
+                }
+                if mastered { Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)) }
+            }
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(mastered ? "Well-versed，移回学习库" : "Well-versed，标记为已掌握")
+        .accessibilityValue(mastered ? "已掌握" : "学习中")
+        .disabled(model.busy)
     }
 }
 

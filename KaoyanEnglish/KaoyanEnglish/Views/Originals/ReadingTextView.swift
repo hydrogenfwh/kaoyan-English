@@ -117,8 +117,8 @@ private struct ReadingLookup: View {
                                 Task { await model.favoriteVocabulary(ids: word.records.map(\.id), value: !word.isFavorite(model.snapshot.favoriteVocabulary)) }
                             } label: { Image(systemName: word.isFavorite(model.snapshot.favoriteVocabulary) ? "star.fill" : "star") }
                                 .accessibilityLabel(word.isFavorite(model.snapshot.favoriteVocabulary) ? "取消收藏" : "收藏词汇")
+                            MasteryButton(key: "word:" + word.id)
                         }
-                        MasteryButton(key: "word:" + word.id)
                         ForEach(word.phonetics, id: \.self) { Text($0).foregroundStyle(.secondary) }
                         ForEach(word.senses) { sense in
                             ForEach(sense.englishDefinitions, id: \.self) { definition in
@@ -136,9 +136,9 @@ private struct ReadingLookup: View {
                                 Task { await model.favorite(expression.id, kind: .writing, value: !model.snapshot.favoriteWriting.contains(expression.id)) }
                             } label: { Image(systemName: model.snapshot.favoriteWriting.contains(expression.id) ? "star.fill" : "star") }
                                 .accessibilityLabel(model.snapshot.favoriteWriting.contains(expression.id) ? "取消收藏" : "收藏表达")
+                            MasteryButton(key: "writing:" + expression.id)
                         }
                         Text(expression.meaning)
-                        MasteryButton(key: "writing:" + expression.id)
                     }
                 }
             }.padding(18).frame(minWidth: 240, maxWidth: 340, alignment: .leading)

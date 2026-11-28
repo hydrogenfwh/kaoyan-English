@@ -56,12 +56,12 @@ struct WritingDetailView: View {
                     DetailSection(title: "作文改写例句", text: value.essaySentence, secondary: value.translation)
                     DetailSection(title: "可替换表达", text: value.alternatives?.joined(separator: "\n"))
                     DetailSection(title: "使用注意事项", text: value.usageNotes)
-                    MasteryButton(key: "writing:" + value.id)
                     OriginalArticleLinks(ids: value.sourceArticleIds)
                     Section { Button("删除表达", role: .destructive) { deleting = true } }
                 }.navigationTitle("表达详情").navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         Button { Task { await model.favorite(id, kind: .writing, value: !model.snapshot.favoriteWriting.contains(id)) } } label: { Image(systemName: model.snapshot.favoriteWriting.contains(id) ? "star.fill" : "star") }.accessibilityLabel("收藏表达")
+                        MasteryButton(key: "writing:" + value.id)
                         Button("编辑") { editing = true }
                     }
                     .sheet(isPresented: $editing) { WritingEditor(initial: value, isNew: false) }
