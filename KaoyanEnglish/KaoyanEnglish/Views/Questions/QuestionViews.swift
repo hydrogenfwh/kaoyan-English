@@ -104,12 +104,8 @@ struct QuestionPracticeView: View {
                     }
                     .accessibilityValue(articleExpanded ? "已展开" : "已收起")
                     if articleExpanded {
-                        Text(ReadingLayout.prose(article.body))
-                            .font(.callout)
-                            .lineSpacing(3)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        ReadingTextView(article: article)
                             .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 10, trailing: 10))
-                            .textSelection(.enabled)
                     }
                 }
             }

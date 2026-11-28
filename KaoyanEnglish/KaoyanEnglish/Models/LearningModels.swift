@@ -43,6 +43,7 @@ struct Vocabulary: Codable, Identifiable, Equatable {
     var originId: String? = nil
     var phonetic: String? = nil
     var englishDefinition: String? = nil
+    var glossSource: String? = nil
     var originalSentence: String? = nil
     var sentenceTranslation: String? = nil
     var collocations: [String]? = nil

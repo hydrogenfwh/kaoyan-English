@@ -317,6 +317,18 @@
             }
           ]
         },
+        "gloss_source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "original_sentence": {
           "anyOf": [
             {

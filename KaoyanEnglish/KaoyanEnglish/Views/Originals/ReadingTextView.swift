@@ -1,6 +1,7 @@
 import ImageIO
 import SwiftUI
 import UIKit
+import Translation
 
 struct ReadingSelection: Identifiable {
     let id = UUID()
@@ -12,15 +13,18 @@ struct ReadingSelection: Identifiable {
 struct ReadingTextView: View {
     @EnvironmentObject private var model: LibraryViewModel
     let article: Article
+    @AppStorage("tapToCollectWhileReading") private var quickMode = false
     @State private var selection: ReadingSelection?
     @State private var draft: Vocabulary?
     var body: some View {
         let text = ReadingLayout.prose(article.body)
-        ReadingText(text: text, matches: ReadingMatches.find(in: text, vocabulary: model.snapshot.vocabulary, writing: model.snapshot.writing)) { item in
+        Toggle("点词即收", isOn: $quickMode).font(.subheadline)
+        ReadingText(text: text, quickMode: quickMode, matches: ReadingMatches.find(in: text, vocabulary: model.snapshot.vocabulary, writing: model.snapshot.writing)) { item in
             selection = item
-        } add: { expression, sentence in
-            draft = Vocabulary(id: UUID().uuidString.lowercased(), expression: expression, meaning: "",
+        } add: { expression, sentence, quick in
+            let word = Vocabulary(id: UUID().uuidString.lowercased(), expression: expression, meaning: "",
                                sourceArticleIds: [article.id], originalSentence: sentence, topics: article.theme.map { [$0] })
+            if quick { Task { await model.quickCollect(word) } } else { draft = word }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .popover(item: $selection, attachmentAnchor: .rect(.rect(selection?.rect ?? .zero)), arrowEdge: selection?.edge ?? .bottom) { item in
@@ -33,9 +37,10 @@ struct ReadingTextView: View {
 
 private struct ReadingText: UIViewRepresentable {
     let text: String
+    let quickMode: Bool
     let matches: [ReadingMatch]
     let tapped: (ReadingSelection) -> Void
-    let add: (String, String) -> Void
+    let add: (String, String, Bool) -> Void
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
     func makeUIView(context: Context) -> UITextView {
         let view = UITextView()
@@ -55,8 +60,12 @@ private struct ReadingText: UIViewRepresentable {
                                    .underlineStyle: NSUnderlineStyle.single.rawValue | NSUnderlineStyle.patternDash.rawValue,
                                    .underlineColor: UIColor.systemGray, .foregroundColor: UIColor.label], range: match.range)
         }
-        view.linkTextAttributes = [.foregroundColor: UIColor.label, .underlineColor: UIColor.systemGray,
-                                   .underlineStyle: NSUnderlineStyle.single.rawValue | NSUnderlineStyle.patternDash.rawValue]
+        if quickMode {
+            for range in ReadingMatches.unmarkedWords(in: text, excluding: matches) {
+                content.addAttribute(.link, value: URL(string: "kaoyan-collect://word")!, range: range)
+            }
+        }
+        view.linkTextAttributes = [.foregroundColor: UIColor.label]
         if !view.attributedText.isEqual(to: content) { view.attributedText = content }
     }
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
@@ -67,6 +76,13 @@ private struct ReadingText: UIViewRepresentable {
         var parent: ReadingText
         init(parent: ReadingText) { self.parent = parent }
         func textView(_ textView: UITextView, shouldInteractWith URL: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
+            if URL.scheme == "kaoyan-collect" {
+                if interaction == .invokeDefaultAction, parent.quickMode,
+                   let (phrase, sentence) = selectedText(textView, range: characterRange) {
+                    parent.add(phrase, sentence, true)
+                }
+                return false
+            }
             guard URL.scheme == "kaoyan-lookup", let index = Int(URL.lastPathComponent), parent.matches.indices.contains(index) else { return false }
             guard let start = textView.position(from: textView.beginningOfDocument, offset: characterRange.location),
                   let end = textView.position(from: start, offset: characterRange.length),
@@ -78,7 +94,7 @@ private struct ReadingText: UIViewRepresentable {
             parent.tapped(ReadingSelection(match: parent.matches[index], rect: rect, edge: edge))
             return false
         }
-        func textView(_ textView: UITextView, editMenuForTextIn range: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
+        private func selectedText(_ textView: UITextView, range: NSRange) -> (String, String)? {
             let source = textView.text as NSString
             guard range.length > 0, NSMaxRange(range) <= source.length else { return nil }
             let phrase = source.substring(with: range).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -88,10 +104,17 @@ private struct ReadingText: UIViewRepresentable {
                 if NSIntersectionRange(range, sentence).length > 0 { contextRange = NSUnionRange(contextRange, sentence) }
             }
             let context = source.substring(with: contextRange)
-            let action = UIAction(title: "加入词库", image: UIImage(systemName: "text.badge.plus")) { [weak self] _ in
-                self?.parent.add(phrase, context)
+            return (phrase, context)
+        }
+        func textView(_ textView: UITextView, editMenuForTextIn range: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
+            guard let (phrase, context) = selectedText(textView, range: range) else { return nil }
+            let quick = UIAction(title: "快速收词", image: UIImage(systemName: "plus.circle")) { [weak self] _ in
+                self?.parent.add(phrase, context, true)
             }
-            return UIMenu(children: [action] + suggestedActions)
+            let action = UIAction(title: "编辑后收词", image: UIImage(systemName: "text.badge.plus")) { [weak self] _ in
+                self?.parent.add(phrase, context, false)
+            }
+            return UIMenu(children: [quick, action] + suggestedActions)
         }
     }
 }
@@ -125,6 +148,10 @@ private struct ReadingLookup: View {
                                 Text(definition).font(.subheadline).foregroundStyle(.secondary)
                             }
                             Text((sense.partOfSpeech.map { $0 + " · " } ?? "") + sense.meaning)
+                            if sense.records.contains(where: { $0.glossSource == "apple-translation" }) { Text("系统参考译文").font(.caption).foregroundStyle(.secondary) }
+                            if #available(iOS 18.0, *), let pending = sense.records.first(where: { $0.glossSource == "pending" }) {
+                                TranslateSavedWord(word: pending)
+                            }
                         }
                     }
                 }
@@ -184,5 +211,33 @@ struct OriginalFigure: View {
             return UIImage(contentsOfFile: url.path)
         }
         return nil
+    }
+}
+
+
+@available(iOS 18.0, *)
+struct TranslateSavedWord: View {
+    @EnvironmentObject private var model: LibraryViewModel
+    let word: Vocabulary
+    @State private var configuration: TranslationSession.Configuration?
+    @State private var status: String?
+
+    var body: some View {
+        Button("补上系统译文") {
+            if configuration == nil {
+                configuration = .init(source: .init(identifier: "en"), target: .init(identifier: "zh-Hans"))
+            } else { configuration?.invalidate() }
+        }
+        .translationTask(configuration) { session in
+            do {
+                let response = try await session.translate(word.expression)
+                if TextKey.normalize(response.targetText) == TextKey.normalize(word.expression) {
+                    status = "系统未提供不同的译文，可在词汇详情补充。"
+                } else {
+                    await model.perform { try await model.worker.fillTranslation(word, response.targetText) }
+                }
+            } catch { status = "暂时无法翻译，生词已保留。" }
+        }
+        if let status { Text(status).font(.caption) }
     }
 }

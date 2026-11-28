@@ -75,6 +75,12 @@ struct VocabularyDetailView: View {
                                     Text(definition).textSelection(.enabled)
                                 }
                                 Text(sense.meaning).font(.title3).textSelection(.enabled)
+                                if sense.records.contains(where: { $0.glossSource == "apple-translation" }) {
+                                    Text("系统参考译文").font(.caption).foregroundStyle(.secondary)
+                                }
+                                if #available(iOS 18.0, *), let pending = sense.records.first(where: { $0.glossSource == "pending" }) {
+                                    TranslateSavedWord(word: pending)
+                                }
                             }.padding(.vertical, 4)
                             ForEach(sense.records) { record in
                                 VocabularyContextView(record: record, showDefinition: sense.englishDefinitions.count > 1,
@@ -175,7 +181,9 @@ struct VocabularyEditor: View {
     @State private var topics: String
     @State private var collocations: String
     let isNew: Bool
+    let initialMeaning: String
     init(initial: Vocabulary, isNew: Bool) {
+        initialMeaning = initial.meaning
         _draft = State(initialValue: initial); _topics = State(initialValue: (initial.topics ?? []).joined(separator: "，"))
         _collocations = State(initialValue: (initial.collocations ?? []).joined(separator: "\n")); self.isNew = isNew
     }
@@ -209,6 +217,7 @@ struct VocabularyEditor: View {
                     ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("保存") {
+                            if draft.meaning != initialMeaning { draft.glossSource = nil }
                             draft.topics = splitTags(topics); draft.collocations = collocations.split(separator: "\n").map(String.init)
                             Task { if await model.perform({ try await model.worker.save(draft, isNew: isNew) }) { dismiss() } }
                         }.disabled(model.busy || TextKey.normalize(draft.expression).isEmpty || TextKey.normalize(draft.meaning).isEmpty || draft.sourceArticleIds.isEmpty)

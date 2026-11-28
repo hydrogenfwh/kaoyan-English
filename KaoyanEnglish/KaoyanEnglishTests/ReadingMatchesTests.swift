@@ -6,6 +6,32 @@ import XCTest
 #endif
 
 final class ReadingMatchesTests: StoreTestCase {
+    func testQuickCollectionPreservesContextAndManualEdits() throws {
+        let p = fixture()
+        _ = try store.importPackage(p)
+        var draft = Vocabulary(id: UUID().uuidString.lowercased(), expression: "denture", meaning: "",
+                               sourceArticleIds: [p.articles[0].id], originalSentence: "A denture fits.")
+        let first = try store.collectForReading(draft)
+        draft.id = UUID().uuidString.lowercased()
+        XCTAssertEqual(try store.collectForReading(draft).id, first.id)
+        try store.fillReadingTranslation(for: first, with: "假牙")
+        var saved = try store.vocabulary(id: first.id)
+        XCTAssertEqual(saved.meaning, "假牙")
+        XCTAssertEqual(saved.originalSentence, draft.originalSentence)
+        saved.meaning = "义齿"; saved.glossSource = nil
+        try store.updateVocabulary(saved)
+        try store.fillReadingTranslation(for: first, with: "假牙")
+        XCTAssertEqual(try store.vocabulary(id: first.id).meaning, "义齿")
+    }
+
+    func testTapTargetsSkipSavedPhrasesAndKeepCompoundWords() {
+        let text = "☕ A joint venture can’t be short-lived."
+        let phrase = Vocabulary(id: "1", expression: "joint venture", meaning: "合资", sourceArticleIds: [])
+        let matches = ReadingMatches.find(in: text, vocabulary: [phrase], writing: [])
+        XCTAssertEqual(ReadingMatches.unmarkedWords(in: text, excluding: matches).map { (text as NSString).substring(with: $0) },
+                       ["A", "can’t", "be", "short-lived"])
+    }
+
     func testPreparedArticlesImportAndReimport() throws {
         #if SWIFT_PACKAGE
         let resources = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("KaoyanEnglish/Resources")

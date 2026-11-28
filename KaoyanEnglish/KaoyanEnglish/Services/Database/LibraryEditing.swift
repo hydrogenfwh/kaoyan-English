@@ -7,6 +7,36 @@ extension LibraryStore {
         let p = LearningPackage(packageId: UUID().uuidString.lowercased(), createdAt: Timestamp.now(), sources: [], articles: articles, vocabulary: vocabulary, questions: questions, writingExpressions: writing)
         try PackageValidator.validate(p, existing: snapshot())
     }
+    func collectForReading(_ draft: Vocabulary) throws -> Vocabulary {
+        try synchronized {
+            let existing = try snapshot().vocabulary.first {
+                TextKey.normalize($0.expression) == TextKey.normalize(draft.expression)
+                    && $0.originalSentence == draft.originalSentence
+                    && Set($0.sourceArticleIds) == Set(draft.sourceArticleIds)
+            }
+            if let existing { return existing }
+            var record = draft
+            record.meaning = "待补释义"
+            record.glossSource = "pending"
+            let package = LearningPackage(packageId: UUID().uuidString.lowercased(), createdAt: Timestamp.now(),
+                                          sources: [], articles: [], vocabulary: [record], questions: [], writingExpressions: [])
+            _ = try importPackage(package)
+            return record
+        }
+    }
+
+    func fillReadingTranslation(for original: Vocabulary, with translation: String) throws {
+        try synchronized {
+            guard var word = try snapshot().vocabulary.first(where: { $0.id == original.id }),
+                  word.glossSource == "pending", word.meaning == "待补释义",
+                  word.expression == original.expression else { return }
+            let gloss = translation.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !gloss.isEmpty, TextKey.normalize(gloss) != TextKey.normalize(word.expression) else { return }
+            word.meaning = gloss
+            word.glossSource = "apple-translation"
+            try updateVocabulary(word)
+        }
+    }
     func updateVocabulary(_ value: Vocabulary) throws {
         try synchronized {
             try db.transaction {

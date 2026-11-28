@@ -7,6 +7,17 @@ struct ReadingMatch: Equatable {
 }
 
 enum ReadingMatches {
+    private static let wordPattern = try! NSRegularExpression(pattern: #"(?<![\p{L}\p{N}_])[A-Za-z]+(?:['’\-][A-Za-z]+)*(?![\p{L}\p{N}_])"#)
+
+    static func unmarkedWords(in text: String, excluding matches: [ReadingMatch]) -> [NSRange] {
+        var next = 0
+        return wordPattern.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { word in
+            while next < matches.count && NSMaxRange(matches[next].range) <= word.range.location { next += 1 }
+            if next < matches.count && NSIntersectionRange(matches[next].range, word.range).length > 0 { return nil }
+            return word.range
+        }
+    }
+
     /// Longest exact, case-insensitive matches win; no guessed inflection or substring inside words.
     static func find(in text: String, vocabulary: [Vocabulary], writing: [WritingExpression]) -> [ReadingMatch] {
         struct Candidate { let range: NSRange; let vocabularyID: String?; let writingID: String? }

@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Translation
 
 actor LibraryWorker {
     private var store: LibraryStore?
@@ -55,6 +56,10 @@ actor LibraryWorker {
     func importSample() throws -> [ImportReport] {
         guard let url = Bundle.main.url(forResource: "sample-package", withExtension: "json") else { throw LibraryError.missing("内置示例资料") }
         return [try opened().importData(Data(contentsOf: url))]
+    }
+    func collect(_ word: Vocabulary) throws -> Vocabulary { try opened().collectForReading(word) }
+    func fillTranslation(_ word: Vocabulary, _ gloss: String) throws {
+        try opened().fillReadingTranslation(for: word, with: gloss)
     }
     func favoriteVocabulary(ids: [String], value: Bool) throws { try opened().setVocabularyFavorites(ids: ids, favorite: value) }
     func favorite(_ id: String, kind: EntityKind, value: Bool) throws { try opened().setFavorite(id: id, kind: kind, favorite: value) }
@@ -122,6 +127,22 @@ final class LibraryViewModel: ObservableObject {
     }
     func importPrepared() async {
         if await perform({ reports = try await worker.importPrepared() }) { showImportReport = true }
+    }
+    func quickCollect(_ draft: Vocabulary) async {
+        do {
+            let word = try await worker.collect(draft)
+            snapshot = try await worker.snapshot()
+            guard word.glossSource == "pending" else { return }
+            if #available(iOS 26.0, *) {
+                let english = Locale.Language(identifier: "en")
+                let chinese = Locale.Language(identifier: "zh-Hans")
+                guard await LanguageAvailability().status(from: english, to: chinese) == .installed else { return }
+                let session = TranslationSession(installedSource: english, target: chinese)
+                guard let result = try? await session.translate(word.expression) else { return }
+                try await worker.fillTranslation(word, result.targetText)
+                snapshot = try await worker.snapshot()
+            }
+        } catch { message = error.localizedDescription }
     }
     func favoriteVocabulary(ids: [String], value: Bool) async {
         await perform { try await worker.favoriteVocabulary(ids: ids, value: value) }
