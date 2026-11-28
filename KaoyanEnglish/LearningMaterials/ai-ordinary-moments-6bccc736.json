@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "package_id": "6bccc736-dca1-42b3-b587-5b066b0bdef8",
+  "created_at": "2026-11-14T16:23:51Z",
+  "sources": [
+    {
+      "id": "47cf7f81-96fe-46a5-8545-437a390fc6dd",
+      "title": "用户提供的社交媒体截图：AI 与日常生活",
+      "note": "来源为用户提供的截图；其中关于 AI 的解释属于原帖观点。"
+    }
+  ],
+  "articles": [
+    {
+      "id": "f69ee89c-eb5f-4e6e-8dfb-e3e3f71c2c2b",
+      "title": "One Day as a Human",
+      "body": "Ask ChatGPT what it would do with one day as a human, and the answer isn’t world domination. It’s a cup of coffee.\n\nA viral prompt has people asking the AI how it would spend a single day as a person, and the responses making the rounds are surprisingly gentle. They dwell on small physical moments: sunlight on skin, the bitter bite of hot coffee, wind moving through a crowd, the satisfaction of a big meal, the release of a good cry and quiet time with people you love. Many of the imagined days close with a feeling of gratitude for how fast it all goes by.\n\nFor a lot of readers, the writing hits harder than expected. Experts point out that the answers come from patterns in poetry, philosophy and other human writing, so they reflect how people describe life rather than anything the AI actually feels. Still, the trend has struck a nerve, and the conversation it sparked keeps circling back to us: how easy it is to forget what a gift it is to have a body, senses and a limited amount of time to enjoy them.",
+      "kind": "original",
+      "source_id": "47cf7f81-96fe-46a5-8545-437a390fc6dd",
+      "theme": "科技与人工智能"
+    },
+    {
+      "id": "5ef204bb-1ba0-48a0-99c0-5f94e40f3541",
+      "title": "What Ordinary Moments Reveal",
+      "body": "When people ask an artificial intelligence system what it would do if it became human for a day, they may expect a dramatic answer. Yet many responses focus on ordinary experiences: feeling sunlight, sharing a meal, or spending time with loved ones. Their appeal lies not in an unfamiliar vision of life, but in a renewed appreciation of what people often overlook.\n\nSuch answers should not be taken as direct evidence that an AI system has human feelings. They are produced from patterns learned from human language, including literature and everyday descriptions. Nevertheless, the popularity of these imagined experiences reveals something about their human audience. A passage about a cup of coffee may strike a nerve because it reminds readers of moments they have been too busy to notice.\n\nIn a culture that often values speed and achievement, attention to ordinary life can seem unproductive. However, appreciation need not compete with ambition. Pausing to recognize small pleasures may help people understand what makes their goals meaningful. The most useful question, then, is not whether a machine longs to be human, but whether people make time to experience their own lives.",
+      "kind": "adapted",
+      "source_id": "47cf7f81-96fe-46a5-8545-437a390fc6dd",
+      "original_article_id": "f69ee89c-eb5f-4e6e-8dfb-e3e3f71c2c2b",
+      "theme": "个人成长与心理素质"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "7de0e067-caa6-4f04-b6b6-988564519e32",
+      "expression": "dwell on",
+      "phonetic": "/dwel ɒn/",
+      "meaning": "细想；反复谈论",
+      "english_definition": "to think or talk about something for a long time",
+      "source_article_ids": [
+        "f69ee89c-eb5f-4e6e-8dfb-e3e3f71c2c2b"
+      ],
+      "original_sentence": "They dwell on small physical moments: sunlight on skin, the bitter bite of hot coffee, wind moving through a crowd, the satisfaction of a big meal, the release of a good cry and quiet time with people you love.",
+      "sentence_translation": "它们细细描述身体感受到的小瞬间：阳光洒在皮肤上、热咖啡的苦味、穿过人群的风、饱餐后的满足、痛哭后的释放，以及与所爱之人共度的安静时光。",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能",
+        "个人成长与心理素质"
+      ],
+      "collocations": [
+        "dwell on details",
+        "dwell on the past"
+      ]
+    },
+    {
+      "id": "21020558-5615-4c0f-99e2-61f372670b4f",
+      "expression": "gratitude",
+      "phonetic": "/ˈɡrætɪtjuːd/",
+      "meaning": "感激；感恩",
+      "english_definition": "the feeling of being thankful",
+      "source_article_ids": [
+        "f69ee89c-eb5f-4e6e-8dfb-e3e3f71c2c2b"
+      ],
+      "original_sentence": "Many of the imagined days close with a feeling of gratitude for how fast it all goes by.",
+      "sentence_translation": "许多想象中的一天以感激之情结束，同时感叹时光飞逝。",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能",
+        "个人成长与心理素质"
+      ],
+      "collocations": [
+        "express gratitude",
+        "a feeling of gratitude"
+      ]
+    },
+    {
+      "id": "98cc7fd7-b111-4337-adaa-e3ad5b58055e",
+      "expression": "strike a nerve",
+      "phonetic": "/straɪk ə nɜːv/",
+      "meaning": "触动心弦；引起强烈共鸣",
+      "english_definition": "to cause a strong emotional reaction by touching on something important or sensitive",
+      "source_article_ids": [
+        "f69ee89c-eb5f-4e6e-8dfb-e3e3f71c2c2b"
+      ],
+      "original_sentence": "Still, the trend has struck a nerve, and the conversation it sparked keeps circling back to us: how easy it is to forget what a gift it is to have a body, senses and a limited amount of time to enjoy them.",
+      "sentence_translation": "尽管如此，这股潮流引起了强烈共鸣，其引发的讨论不断回到人类自身：我们多么容易忘记，拥有身体、感官以及有限的时间去体验它们，是多么珍贵。",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能",
+        "个人成长与心理素质"
+      ],
+      "collocations": [
+        "strike a nerve with readers"
+      ]
+    },
+    {
+      "id": "978eabbc-0f9c-4fa5-8c92-7771e4aadcfb",
+      "expression": "spark",
+      "phonetic": "/spɑːk/",
+      "meaning": "引发；激起",
+      "english_definition": "to cause a reaction, discussion, or event to begin",
+      "source_article_ids": [
+        "f69ee89c-eb5f-4e6e-8dfb-e3e3f71c2c2b"
+      ],
+      "original_sentence": "Still, the trend has struck a nerve, and the conversation it sparked keeps circling back to us: how easy it is to forget what a gift it is to have a body, senses and a limited amount of time to enjoy them.",
+      "sentence_translation": "这股潮流引起共鸣，所激发的讨论不断回到人类自身。",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能",
+        "个人成长与心理素质"
+      ],
+      "collocations": [
+        "spark a discussion",
+        "spark debate"
+      ]
+    },
+    {
+      "id": "32defd67-a9ba-4709-bc6c-e1764a892bc4",
+      "expression": "reflect",
+      "phonetic": "/rɪˈflekt/",
+      "meaning": "反映；表现",
+      "english_definition": "to show or express the nature of something",
+      "source_article_ids": [
+        "f69ee89c-eb5f-4e6e-8dfb-e3e3f71c2c2b"
+      ],
+      "original_sentence": "Experts point out that the answers come from patterns in poetry, philosophy and other human writing, so they reflect how people describe life rather than anything the AI actually feels.",
+      "sentence_translation": "专家指出，这些回答来自诗歌、哲学和其他人类作品中的模式，因此反映的是人们如何描述生活，而不是 AI 真正感受到的东西。",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能",
+        "个人成长与心理素质"
+      ],
+      "collocations": [
+        "reflect a belief",
+        "reflect human experience"
+      ]
+    },
+    {
+      "id": "0bbc5268-fef4-4f3b-a540-8ac9c20e6cdd",
+      "expression": "overlook",
+      "phonetic": "/ˌəʊvəˈlʊk/",
+      "meaning": "忽视；未注意到",
+      "english_definition": "to fail to notice or consider something",
+      "source_article_ids": [
+        "5ef204bb-1ba0-48a0-99c0-5f94e40f3541"
+      ],
+      "original_sentence": "Their appeal lies not in an unfamiliar vision of life, but in a renewed appreciation of what people often overlook.",
+      "sentence_translation": "它们的吸引力不在于陌生的生活图景，而在于重新欣赏人们经常忽视的事物。",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能",
+        "个人成长与心理素质"
+      ],
+      "collocations": [
+        "overlook details",
+        "easily overlooked"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "dae5e29b-ec8b-419a-b5ff-2439f252f79b",
+      "article_id": "5ef204bb-1ba0-48a0-99c0-5f94e40f3541",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "According to the passage, why do descriptions of ordinary experiences appeal to readers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They prove that AI has human emotions."
+        },
+        {
+          "id": "B",
+          "text": "They remind people to appreciate familiar moments."
+        },
+        {
+          "id": "C",
+          "text": "They offer a scientific method for measuring happiness."
+        },
+        {
+          "id": "D",
+          "text": "They encourage readers to abandon all ambition."
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "文章第一段指出，这些描述让人们重新欣赏常常忽视的日常事物，因此 B 正确。",
+      "evidence": "Their appeal lies not in an unfamiliar vision of life, but in a renewed appreciation of what people often overlook.",
+      "distractor_analysis": {
+        "A": "文章明确提醒不能将这类回答当作 AI 具有人类情感的直接证据。",
+        "C": "文章没有提出测量幸福感的方法。",
+        "D": "末段认为欣赏生活不必与抱负冲突。"
+      },
+      "tested_skill": "推理判断与作者态度",
+      "difficulty": 3
+    },
+    {
+      "id": "f5891a78-3500-44c9-8cbd-43b27a91fdbd",
+      "article_id": "5ef204bb-1ba0-48a0-99c0-5f94e40f3541",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The author suggests that appreciation of everyday life _____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "necessarily prevents professional achievement"
+        },
+        {
+          "id": "B",
+          "text": "is meaningful only when expressed by a machine"
+        },
+        {
+          "id": "C",
+          "text": "can coexist with ambition and clarify personal goals"
+        },
+        {
+          "id": "D",
+          "text": "requires people to avoid all technology"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "末段指出欣赏生活不必与抱负竞争，关注小小的快乐有助于理解目标的意义。",
+      "evidence": "However, appreciation need not compete with ambition. Pausing to recognize small pleasures may help people understand what makes their goals meaningful.",
+      "distractor_analysis": {
+        "A": "与原文 need not compete with ambition 相反。",
+        "B": "文章强调的是人的体验，不是机器表达。",
+        "D": "文章未要求回避所有技术。"
+      },
+      "tested_skill": "推理判断与作者态度",
+      "difficulty": 3
+    }
+  ],
+  "writing_expressions": [
+    {
+      "id": "b7aee3ff-02f1-436f-a55f-2739d3e200ae",
+      "expression": "lie not in ... but in ...",
+      "meaning": "不在于……而在于……",
+      "source_article_ids": [
+        "5ef204bb-1ba0-48a0-99c0-5f94e40f3541"
+      ],
+      "topics": [
+        "教育与人才培养",
+        "个人成长与心理素质"
+      ],
+      "expression_type": "议论文论证",
+      "original_sentence": "Their appeal lies not in an unfamiliar vision of life, but in a renewed appreciation of what people often overlook.",
+      "essay_sentence": "The value of education lies not in memorizing facts, but in learning to think independently.",
+      "translation": "教育的价值不在于记住事实，而在于学会独立思考。",
+      "alternatives": [],
+      "usage_notes": "结合具体例子说明对比双方。"
+    },
+    {
+      "id": "12e16eef-0c02-4fda-b643-b87e0e2795b6",
+      "expression": "should not be taken as direct evidence that",
+      "meaning": "不应被视为……的直接证据",
+      "source_article_ids": [
+        "5ef204bb-1ba0-48a0-99c0-5f94e40f3541"
+      ],
+      "topics": [
+        "科技与人工智能",
+        "经济与就业"
+      ],
+      "expression_type": "议论文论证",
+      "original_sentence": "Such answers should not be taken as direct evidence that an AI system has human feelings.",
+      "essay_sentence": "A short-term rise in employment should not be taken as direct evidence that all structural problems have been solved.",
+      "translation": "就业的短期增长不应被视为所有结构性问题都已解决的直接证据。",
+      "alternatives": [],
+      "usage_notes": "结合具体例子说明对比双方。"
+    }
+  ]
+}

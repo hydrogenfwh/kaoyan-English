@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "package_id": "7406375b-bb93-4838-b1f3-66b3545a1393",
+  "created_at": "2026-11-14T16:32:16Z",
+  "sources": [
+    {
+      "id": "31fac5bc-bedf-4dde-89ca-ff19c2a8443e",
+      "title": "用户提供的社交媒体截图：牙齿再生研究",
+      "note": "截图所述研究进展、效果和上市时间未独立核实；仅作为英语学习材料，不构成医疗建议。"
+    }
+  ],
+  "articles": [
+    {
+      "id": "d440b743-f0f7-4144-a5db-5e07a5b8a7df",
+      "title": "Human Trials and Tooth Regeneration",
+      "kind": "original",
+      "source_id": "31fac5bc-bedf-4dde-89ca-ff19c2a8443e",
+      "theme": "健康与生活方式",
+      "body": "A world-first breakthrough is unfolding in Japan — scientists have officially begun human trials of a drug that could regrow lost teeth naturally. The research, led by Dr. Katsu Takahashi at Kyoto University Hospital, focuses on an antibody that inhibits a protein called USAG-1. This protein normally prevents the growth of additional teeth, so blocking it allows new teeth to form — something once thought impossible.\n\nIn animal studies, this approach successfully regenerated fully functional teeth in mice and ferrets within just a few weeks. Now, human testing aims to confirm whether the same results can be achieved safely in people who have congenital tooth loss or lost teeth later in life. If proven effective, this could revolutionize dentistry — replacing implants and dentures with regrown natural teeth.\n\nDr. Takahashi’s team hopes to make the treatment widely available by the early 2030s. If successful, it could mark one of the most profound medical milestones in regenerative biology — turning science fiction into reality, one smile at a time."
+    },
+    {
+      "id": "215de4e6-45c5-4470-9456-e4348f2db2f4",
+      "title": "From Laboratory Promise to Clinical Evidence",
+      "kind": "adapted",
+      "source_id": "31fac5bc-bedf-4dde-89ca-ff19c2a8443e",
+      "original_article_id": "d440b743-f0f7-4144-a5db-5e07a5b8a7df",
+      "theme": "健康与生活方式",
+      "body": "The possibility of regenerating human teeth illustrates both the promise of biomedical innovation and the uncertainty inherent in translating research into treatment. Scientists have investigated whether inhibiting a protein associated with the suppression of tooth growth might enable new teeth to develop. Although animal experiments have attracted attention, the implications for human patients remain to be established.\n\nA promising result in animals does not guarantee that an intervention will be safe or effective in people. Clinical trials must assess adverse effects, appropriate doses and long-term outcomes. Even if a treatment demonstrates benefits under controlled conditions, researchers must determine which patients are likely to benefit and whether the procedure can be delivered consistently.\n\nPublic discussion often presents an experimental therapy as though it were already available. Such accounts can raise awareness of research, but they may also obscure the distinction between a hypothesis, an early trial and an approved treatment. Responsible reporting should therefore convey both the potential significance of a discovery and the limitations of the evidence on which current expectations rest."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "c61fcd84-0bc4-40df-bd64-046246e882a0",
+      "expression": "inhibits",
+      "phonetic": "/ɪnˈhɪbɪts/",
+      "meaning": "抑制；阻碍",
+      "english_definition": "reduces or prevents the activity, growth, or development of something",
+      "source_article_ids": [
+        "d440b743-f0f7-4144-a5db-5e07a5b8a7df"
+      ],
+      "original_sentence": "The research, led by Dr. Katsu Takahashi at Kyoto University Hospital, focuses on an antibody that inhibits a protein called USAG-1.",
+      "sentence_translation": "这项研究由京都大学医院的高桥克博士牵头，重点研究一种能抑制 USAG-1 蛋白的抗体。",
+      "difficulty": 4,
+      "topics": [
+        "健康与生活方式",
+        "科技与人工智能"
+      ],
+      "collocations": [
+        "inhibit growth",
+        "inhibit the activity of a protein"
+      ],
+      "lemma": "inhibit",
+      "part_of_speech": "verb"
+    },
+    {
+      "id": "1c621d63-e4cb-4002-8192-0d919cf32af4",
+      "expression": "inherent in",
+      "phonetic": "/ɪnˈhɪərənt ɪn/",
+      "meaning": "……固有的；内在于……的",
+      "english_definition": "existing as a natural or essential part of something",
+      "source_article_ids": [
+        "215de4e6-45c5-4470-9456-e4348f2db2f4"
+      ],
+      "original_sentence": "The possibility of regenerating human teeth illustrates both the promise of biomedical innovation and the uncertainty inherent in translating research into treatment.",
+      "sentence_translation": "人类牙齿再生的可能性既体现了生物医学创新的前景，也体现了将研究转化为治疗过程中固有的不确定性。",
+      "difficulty": 4,
+      "topics": [
+        "健康与生活方式",
+        "科技与人工智能"
+      ],
+      "collocations": [
+        "risks inherent in a process"
+      ]
+    },
+    {
+      "id": "f7bff5c6-4beb-4602-af0b-d2f5be121633",
+      "expression": "translating",
+      "phonetic": "/trænsˈleɪtɪŋ/",
+      "meaning": "转化；将……付诸实践",
+      "english_definition": "turning an idea or result into a practical form",
+      "source_article_ids": [
+        "215de4e6-45c5-4470-9456-e4348f2db2f4"
+      ],
+      "original_sentence": "The possibility of regenerating human teeth illustrates both the promise of biomedical innovation and the uncertainty inherent in translating research into treatment.",
+      "sentence_translation": "人类牙齿再生的可能性既体现了生物医学创新的前景，也体现了将研究转化为治疗过程中固有的不确定性。",
+      "difficulty": 4,
+      "topics": [
+        "健康与生活方式",
+        "科技与人工智能"
+      ],
+      "collocations": [
+        "translate research into treatment",
+        "translate an idea into action"
+      ],
+      "lemma": "translate",
+      "part_of_speech": "verb"
+    },
+    {
+      "id": "b1c7578d-fdaa-41f9-9159-221b5b32730d",
+      "expression": "assess",
+      "phonetic": "/əˈses/",
+      "meaning": "评估；评价",
+      "english_definition": "to make a careful judgment about the quality, effect, or importance of something",
+      "source_article_ids": [
+        "215de4e6-45c5-4470-9456-e4348f2db2f4"
+      ],
+      "original_sentence": "Clinical trials must assess adverse effects, appropriate doses and long-term outcomes.",
+      "sentence_translation": "临床试验必须评估不良反应、适当剂量和长期结果。",
+      "difficulty": 4,
+      "topics": [
+        "健康与生活方式",
+        "科技与人工智能"
+      ],
+      "collocations": [
+        "assess risks",
+        "assess the effectiveness of a policy"
+      ],
+      "part_of_speech": "verb"
+    },
+    {
+      "id": "7959aa94-5f24-4ea4-8744-d284605a95d0",
+      "expression": "obscure",
+      "phonetic": "/əbˈskjʊə/",
+      "meaning": "掩盖；使难以理解",
+      "english_definition": "to make something difficult to see, understand, or recognize",
+      "source_article_ids": [
+        "215de4e6-45c5-4470-9456-e4348f2db2f4"
+      ],
+      "original_sentence": "Such accounts can raise awareness of research, but they may also obscure the distinction between a hypothesis, an early trial and an approved treatment.",
+      "sentence_translation": "这类报道可以提高人们对研究的关注，但也可能模糊假说、早期试验与获批治疗之间的区别。",
+      "difficulty": 4,
+      "topics": [
+        "健康与生活方式",
+        "科技与人工智能"
+      ],
+      "collocations": [
+        "obscure the distinction",
+        "obscure the underlying causes"
+      ],
+      "part_of_speech": "verb"
+    },
+    {
+      "id": "3d0554c6-7721-46e5-87e1-32d627437431",
+      "expression": "implications",
+      "phonetic": "/ˌɪmplɪˈkeɪʃənz/",
+      "meaning": "可能的影响；潜在后果",
+      "english_definition": "possible effects or consequences of an action or finding",
+      "source_article_ids": [
+        "215de4e6-45c5-4470-9456-e4348f2db2f4"
+      ],
+      "original_sentence": "Although animal experiments have attracted attention, the implications for human patients remain to be established.",
+      "sentence_translation": "尽管动物实验引起了关注，其对人类患者的潜在影响仍有待确定。",
+      "difficulty": 4,
+      "topics": [
+        "健康与生活方式",
+        "科技与人工智能"
+      ],
+      "collocations": [
+        "have implications for",
+        "the wider implications of a discovery"
+      ],
+      "lemma": "implication",
+      "part_of_speech": "noun"
+    }
+  ],
+  "questions": [
+    {
+      "id": "8b2dbb13-6f3d-48e4-af80-573daa6d792c",
+      "article_id": "215de4e6-45c5-4470-9456-e4348f2db2f4",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The author mentions animal experiments primarily to emphasize that _____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "positive animal results are sufficient to establish human safety"
+        },
+        {
+          "id": "B",
+          "text": "laboratory findings require further evaluation before clinical application"
+        },
+        {
+          "id": "C",
+          "text": "new treatments should be made available before trials begin"
+        },
+        {
+          "id": "D",
+          "text": "biomedical innovation rarely produces meaningful results"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "第一段说明动物实验引起关注，但对人类的意义仍有待确定；第二段进一步解释转化为治疗需要评估安全性与有效性。",
+      "evidence": "Although animal experiments have attracted attention, the implications for human patients remain to be established.",
+      "distractor_analysis": {
+        "A": "与第二段首句相反。",
+        "C": "文章强调试验与评估，未支持跳过试验。",
+        "D": "文章承认创新潜力，未断言研究很少有效。"
+      },
+      "tested_skill": "推理判断与作者态度",
+      "difficulty": 4
+    },
+    {
+      "id": "462388ec-ccaa-457f-a6ca-591f39fa69ac",
+      "article_id": "215de4e6-45c5-4470-9456-e4348f2db2f4",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The author’s attitude toward reports presenting experimental therapies as already available is best described as _____.",
+      "options": [
+        {
+          "id": "A",
+          "text": "unqualified approval"
+        },
+        {
+          "id": "B",
+          "text": "cautious criticism"
+        },
+        {
+          "id": "C",
+          "text": "complete indifference"
+        },
+        {
+          "id": "D",
+          "text": "certainty that the treatments will fail"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "作者承认这类报道能提高关注，但指出其可能模糊不同研究阶段，因此是审慎批评。",
+      "evidence": "Such accounts can raise awareness of research, but they may also obscure the distinction between a hypothesis, an early trial and an approved treatment.",
+      "distractor_analysis": {
+        "A": "忽略了作者对误导风险的批评。",
+        "C": "作者明确分析了影响，非漠不关心。",
+        "D": "审慎不等于断定治疗必然失败。"
+      },
+      "tested_skill": "推理判断与作者态度",
+      "difficulty": 4
+    }
+  ],
+  "writing_expressions": [
+    {
+      "id": "d770d0b7-b201-4233-af66-f52d6b256633",
+      "expression": "the distinction between",
+      "meaning": "……之间的区别",
+      "source_article_ids": [
+        "215de4e6-45c5-4470-9456-e4348f2db2f4"
+      ],
+      "topics": [
+        "科技与人工智能",
+        "媒体与信息传播"
+      ],
+      "expression_type": "概念辨析",
+      "context": "区分容易混淆的概念或不同阶段。",
+      "original_sentence": "Such accounts can raise awareness of research, but they may also obscure the distinction between a hypothesis, an early trial and an approved treatment.",
+      "essay_sentence": "Public debate should clarify the distinction between access to information and the ability to evaluate it critically.",
+      "translation": "公共讨论应厘清获取信息与批判性评估信息的能力之间的区别。",
+      "alternatives": [
+        "differentiate between"
+      ],
+      "usage_notes": "between 后接两个或以上被比较的对象，注意明确比较依据。"
+    },
+    {
+      "id": "8d70de47-67c3-4d9d-9c2f-8d269c47c19f",
+      "expression": "does not guarantee that",
+      "meaning": "并不能保证……",
+      "source_article_ids": [
+        "215de4e6-45c5-4470-9456-e4348f2db2f4"
+      ],
+      "topics": [
+        "科技与人工智能",
+        "教育与人才培养"
+      ],
+      "expression_type": "审慎论证",
+      "context": "避免将必要条件、相关性或初步结果直接等同于确定结果。",
+      "original_sentence": "A promising result in animals does not guarantee that an intervention will be safe or effective in people.",
+      "essay_sentence": "Access to digital resources does not guarantee that students will develop independent thinking skills.",
+      "translation": "获得数字资源并不能保证学生一定会形成独立思考能力。",
+      "alternatives": [
+        "does not necessarily mean that"
+      ],
+      "usage_notes": "后接完整从句，适合指出某条件不足以保证结论。"
+    }
+  ]
+}

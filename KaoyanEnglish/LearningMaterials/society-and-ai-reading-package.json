@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "package_id": "ba51e956-941d-499f-b07b-e0d978e434e6",
+  "created_at": "2026-11-27T14:46:41Z",
+  "sources": [
+    {
+      "id": "77e6b381-94a4-42ff-95c8-6c64425153d3",
+      "title": "theeconomist · 用户提供的截图"
+    },
+    {
+      "id": "3cb68d74-2ef7-44af-bd52-e8be80cecaaa",
+      "title": "wasted · 用户提供的截图"
+    }
+  ],
+  "articles": [
+    {
+      "id": "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6",
+      "title": "The rich world’s sexual recession is getting worse",
+      "theme": "社会与人口",
+      "source_id": "77e6b381-94a4-42ff-95c8-6c64425153d3",
+      "kind": "original",
+      "body": "Adults aged 25-34 who have never had sex, %\nMen / Women\nJapan / US / Britain\nSource: National statistics\n\nAn activity hard-wired into human behaviour by evolution appears to be losing some of its allure.\n\nAcross the rich world, people are having sex less often than used to. A growing share of the population is having none at all, particularly young adults, as this chart shows.\n\nSmartphones, streaming services, pornography and masturbation all get blamed for the decline in sexual activity.\n\nYet there is little evidence for such theories. Tap the link in our bio to learn why the reasons behind the rich world’s limp libido are more complex."
+    },
+    {
+      "id": "998d593b-05d1-439a-94a5-bb9642cfaa44",
+      "title": "What Can a Trend Chart Establish?",
+      "theme": "社会与人口",
+      "source_id": "77e6b381-94a4-42ff-95c8-6c64425153d3",
+      "original_article_id": "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6",
+      "kind": "adapted",
+      "body": "A post about changing sexual behaviour makes a broad claim about frequency. Its chart asks a narrower question. It tracks the share of adults aged 25–34 who have never had sex in Japan, Britain and the United States. Japan ends above the other two countries in both panels. Even if the share rises, the chart tells us nothing about changes in frequency among adults who have had sex.\n\nOne tempting explanation points to the spread of smartphones. Yet the chart contains no measure of phone use. To assess that explanation, researchers would need evidence linking differences in exposure to differences in behaviour while accounting for other plausible influences."
+    },
+    {
+      "id": "80402b0c-b872-48a9-aba3-54005610ab9d",
+      "title": "Someone asked ChatGPT what it would do if it became human for a day and the reply shocked everyone",
+      "theme": "科技与人工智能",
+      "source_id": "3cb68d74-2ef7-44af-bd52-e8be80cecaaa",
+      "kind": "original",
+      "body": "Ask ChatGPT what it would do with one day as a human, and the answer isn’t world domination. It’s a cup of coffee 🤖☕\n\nA viral prompt has people asking the AI how it would spend a single day as a person, and the responses making the rounds are surprisingly gentle. They dwell on small physical moments: sunlight on skin, the bitter bite of hot coffee, wind moving through a crowd, the satisfaction of a big meal, the release of a good cry and quiet time with people you love. Many of the imagined days close with a feeling of gratitude for how fast it all goes by.\n\nFor a lot of readers, the writing hits harder than expected. Experts point out that the answers come from patterns in poetry, philosophy and other human writing, so they reflect how people describe life rather than anything the AI actually feels. Still, the trend has struck a nerve, and the conversation it sparked keeps circling back to us: how easy it is to forget what a gift it is to have a body, senses and a limited amount of time to enjoy them.\n\nWhat would be on your list? 👇"
+    },
+    {
+      "id": "f9755176-7e68-4189-8baf-09adb0c61a9c",
+      "title": "Whose Experience Does the Answer Reveal?",
+      "theme": "科技与人工智能",
+      "source_id": "3cb68d74-2ef7-44af-bd52-e8be80cecaaa",
+      "original_article_id": "80402b0c-b872-48a9-aba3-54005610ab9d",
+      "kind": "adapted",
+      "body": "Asked to imagine one day as a human, a language model describes coffee and sunlight. Readers may recognise both sensations immediately. That recognition helps explain why a few ordinary details can be more moving than a grand ambition.\n\nThe familiarity of the language, however, has two quite different implications. It gives readers a reason to take their own response seriously, but little reason to attribute a corresponding sensation to the writer. An account of bitterness can draw on countless human descriptions without requiring the system that generated it to taste anything."
+    }
+  ],
+  "questions": [
+    {
+      "id": "646af151-aafe-4673-913c-1001faf3c325",
+      "article_id": "998d593b-05d1-439a-94a5-bb9642cfaa44",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "Which finding could coexist with the rise shown in the chart?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The chart covers all age groups."
+        },
+        {
+          "id": "B",
+          "text": "Sexually experienced adults had sex just as often as before."
+        },
+        {
+          "id": "C",
+          "text": "Japan ended below Britain in both panels."
+        },
+        {
+          "id": "D",
+          "text": "The chart measured changes in phone use."
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "指标衡量从未有过性行为的人口占比，无法据此判断已有性经历人群的行为频率。",
+      "evidence": "the chart tells us nothing about changes in frequency among adults who have had sex.",
+      "difficulty": 4
+    },
+    {
+      "id": "7e84ef28-027b-4bce-acf7-a39466a01079",
+      "article_id": "998d593b-05d1-439a-94a5-bb9642cfaa44",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "Why does the author mention differences in exposure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To identify the country with the most phones."
+        },
+        {
+          "id": "B",
+          "text": "To explain how the survey selected its age group."
+        },
+        {
+          "id": "C",
+          "text": "To specify evidence needed to evaluate a proposed cause."
+        },
+        {
+          "id": "D",
+          "text": "To show that the explanation has already been tested."
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "第二段先指出图表缺少手机使用数据，再说明检验这一解释还需要比较不同接触程度下的行为，并考虑其他因素。",
+      "evidence": "researchers would need evidence linking differences in exposure to differences in behaviour",
+      "difficulty": 4
+    },
+    {
+      "id": "95b4a5c9-a622-4531-8f70-ce959cb202e3",
+      "article_id": "f9755176-7e68-4189-8baf-09adb0c61a9c",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "What role does the example of bitterness play in the argument?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It explains why bitter tastes are universally disliked."
+        },
+        {
+          "id": "B",
+          "text": "It suggests that precise descriptions require direct experience."
+        },
+        {
+          "id": "C",
+          "text": "It traces the description to a particular poem."
+        },
+        {
+          "id": "D",
+          "text": "It illustrates the gap between describing and experiencing a sensation."
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "作者用苦味说明，系统可以借助人类已有的描述写出感官体验，而文字本身不足以证明它有这种体验。",
+      "evidence": "without requiring the system that generated it to taste anything.",
+      "difficulty": 4
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "f07765c6-6e2e-4841-a970-eb2a5c4eeeae",
+      "expression": "allure",
+      "lemma": "allure",
+      "part_of_speech": "noun",
+      "phonetic": "/əˈlʊə/",
+      "english_definition": "the quality that makes something attractive or tempting",
+      "meaning": "吸引力，诱惑力",
+      "source_article_ids": [
+        "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6"
+      ],
+      "original_sentence": "An activity hard-wired into human behaviour by evolution appears to be losing some of its allure.",
+      "difficulty": 4,
+      "topics": [
+        "社会与人口"
+      ]
+    },
+    {
+      "id": "e42fb8a7-5442-4eca-a9a0-4c1dce631951",
+      "expression": "hard-wired",
+      "lemma": "hard-wired",
+      "part_of_speech": "adjective",
+      "phonetic": "/ˌhɑːdˈwaɪəd/",
+      "english_definition": "built into the way an organism functions",
+      "meaning": "（行为倾向）先天固有的",
+      "source_article_ids": [
+        "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6"
+      ],
+      "original_sentence": "An activity hard-wired into human behaviour by evolution appears to be losing some of its allure.",
+      "difficulty": 4,
+      "topics": [
+        "社会与人口"
+      ]
+    },
+    {
+      "id": "b79fcc82-b986-4a70-b38c-4a4236f16dd7",
+      "expression": "dwell on",
+      "lemma": "dwell on",
+      "part_of_speech": "phrasal verb",
+      "phonetic": "/dwel ɒn/",
+      "english_definition": "to give sustained attention to a particular subject or detail",
+      "meaning": "细细描写，反复谈及",
+      "source_article_ids": [
+        "80402b0c-b872-48a9-aba3-54005610ab9d"
+      ],
+      "original_sentence": "A viral prompt has people asking the AI how it would spend a single day as a person, and the responses making the rounds are surprisingly gentle. They dwell on small physical moments: sunlight on skin, the bitter bite of hot coffee, wind moving through a crowd, the satisfaction of a big meal, the release of a good cry and quiet time with people you love. Many of the imagined days close with a feeling of gratitude for how fast it all goes by.",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能"
+      ]
+    },
+    {
+      "id": "18470528-24af-4062-a535-26dae04a071b",
+      "expression": "struck a nerve",
+      "lemma": "strike a nerve",
+      "part_of_speech": "idiom",
+      "phonetic": "/straɪk ə nɜːv/",
+      "english_definition": "to touch on something that provokes a strong personal response",
+      "meaning": "触动人心，引起强烈反响",
+      "source_article_ids": [
+        "80402b0c-b872-48a9-aba3-54005610ab9d"
+      ],
+      "original_sentence": "For a lot of readers, the writing hits harder than expected. Experts point out that the answers come from patterns in poetry, philosophy and other human writing, so they reflect how people describe life rather than anything the AI actually feels. Still, the trend has struck a nerve, and the conversation it sparked keeps circling back to us: how easy it is to forget what a gift it is to have a body, senses and a limited amount of time to enjoy them.",
+      "difficulty": 4,
+      "topics": [
+        "科技与人工智能"
+      ]
+    }
+  ],
+  "writing_expressions": [
+    {
+      "id": "f818f84e-d93b-4bf4-bbc4-b656df348067",
+      "expression": "there is little evidence for such theories",
+      "meaning": "指出上文提出的解释缺乏实证支持",
+      "source_article_ids": [
+        "78b8fe73-c2d7-4dca-8e9f-ed5a317923e6"
+      ],
+      "topics": [
+        "社会与人口"
+      ],
+      "original_sentence": "Yet there is little evidence for such theories. Tap the link in our bio to learn why the reasons behind the rich world’s limp libido are more complex.",
+      "essay_sentence": "Heavy workloads are often blamed for low participation, yet there is little evidence for this explanation in the survey.",
+      "translation": "人们常把参与率低归因于工作负担重，但这份调查几乎没有提供支持这一解释的证据。"
+    },
+    {
+      "id": "21fb1b22-f900-4403-b53c-9ff5d9f2cd37",
+      "expression": "reflect … rather than …",
+      "meaning": "区分一项观察能反映的现象和容易被误认的结论",
+      "source_article_ids": [
+        "80402b0c-b872-48a9-aba3-54005610ab9d"
+      ],
+      "topics": [
+        "科技与人工智能"
+      ],
+      "original_sentence": "For a lot of readers, the writing hits harder than expected. Experts point out that the answers come from patterns in poetry, philosophy and other human writing, so they reflect how people describe life rather than anything the AI actually feels. Still, the trend has struck a nerve, and the conversation it sparked keeps circling back to us: how easy it is to forget what a gift it is to have a body, senses and a limited amount of time to enjoy them.",
+      "essay_sentence": "High download figures may reflect curiosity rather than lasting demand.",
+      "translation": "下载量高可能反映的是好奇心，而非持久的需求。"
+    }
+  ]
+}
