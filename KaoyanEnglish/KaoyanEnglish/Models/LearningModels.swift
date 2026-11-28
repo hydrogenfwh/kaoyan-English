@@ -26,8 +26,15 @@ struct Article: Codable, Identifiable, Equatable {
     var sourceId: String? = nil
     var originalArticleId: String? = nil
     var imageBase64: String? = nil
+    var figures: [ArticleFigure]? = nil
     var theme: String? = nil
     var createdAt: String? = nil
+}
+
+struct ArticleFigure: Codable, Equatable {
+    var imageBase64: String
+    var afterParagraph: String? = nil
+    var label: String? = nil
 }
 
 enum ArticleKind: String, Codable, CaseIterable { case original, adapted }

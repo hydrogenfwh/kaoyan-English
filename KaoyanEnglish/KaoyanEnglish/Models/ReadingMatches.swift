@@ -53,6 +53,40 @@ enum ReadingMatches {
 }
 
 enum ReadingLayout {
+    enum Block: Equatable {
+        case text(String)
+        case figure(Int)
+    }
+
+    static func blocks(for article: Article) -> [Block] {
+        let text = prose(article.body)
+        guard article.kind == .original, let figures = article.figures, !figures.isEmpty else {
+            return [.text(text)]
+        }
+        let paragraphs = text.components(separatedBy: "\n")
+        let positions = Dictionary(grouping: paragraphs.indices, by: { paragraphs[$0] })
+        var placements: [Int: [Int]] = [:]
+        for (index, figure) in figures.enumerated() {
+            let matches = figure.afterParagraph.flatMap { positions[prose($0)] }
+            let position = matches?.count == 1 ? matches?.first : nil
+            placements[position ?? paragraphs.count, default: []].append(index)
+        }
+        var blocks: [Block] = []
+        var start = 0
+        for position in placements.keys.sorted() {
+            let end = min(position + 1, paragraphs.count)
+            if start < end {
+                blocks.append(.text(paragraphs[start..<end].joined(separator: "\n")))
+                start = end
+            }
+            blocks.append(contentsOf: placements[position, default: []].map(Block.figure))
+        }
+        if start < paragraphs.count {
+            blocks.append(.text(paragraphs[start...].joined(separator: "\n")))
+        }
+        return blocks
+    }
+
     /// Reflow visual line wraps while retaining the author's paragraph breaks.
     static func prose(_ body: String) -> String {
         body.replacingOccurrences(of: "\r\n", with: "\n")

@@ -56,6 +56,12 @@ enum PackageValidator {
                 require(a.kind == .original && validImage(image),
                         "仅原文可附图，图片须为 PNG 或 JPEG 的 Base64，解码后不超过 3 MB")
             }
+            for figure in a.figures ?? [] {
+                require(a.kind == .original && validImage(figure.imageBase64),
+                        "仅原文可含段落配图，每张须为不超过 3 MB 的 PNG 或 JPEG")
+                if let anchor = figure.afterParagraph { nonempty(anchor, "配图段落") }
+                if let label = figure.label { nonempty(label, "配图说明") }
+            }
             if let s = a.sourceId { require(sourceIds.contains(s), "文章 \(a.id) 的来源不存在") }
             if a.kind == .adapted { require(a.originalArticleId != nil, "改编文章 \(a.id) 必须关联原始文章") }
             if let original = a.originalArticleId {

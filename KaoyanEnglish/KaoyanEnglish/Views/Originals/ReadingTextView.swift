@@ -22,16 +22,44 @@ enum ReadingDetailRoute: Hashable {
 }
 
 struct ReadingTextView: View {
-    @EnvironmentObject private var model: LibraryViewModel
     let article: Article
     var isTitle = false
     let openDetail: (ReadingDetailRoute) -> Void
     @AppStorage("tapToCollectWhileReading") private var quickMode = false
+    var body: some View {
+        if isTitle {
+            passage(ReadingLayout.prose(article.title))
+        } else {
+            Toggle("点词即收", isOn: $quickMode).font(.subheadline)
+            let blocks = ReadingLayout.blocks(for: article)
+            ForEach(blocks.indices, id: \.self) { index in
+                switch blocks[index] {
+                case .text(let text):
+                    passage(text)
+                case .figure(let index):
+                    if let figure = article.figures?[index] {
+                        OriginalFigure(encodedImage: figure.imageBase64, label: figure.label ?? "原文配图")
+                    }
+                }
+            }
+        }
+    }
+
+    private func passage(_ text: String) -> some View {
+        SelectablePassage(article: article, text: text, isTitle: isTitle, quickMode: quickMode, openDetail: openDetail)
+    }
+}
+
+private struct SelectablePassage: View {
+    @EnvironmentObject private var model: LibraryViewModel
+    let article: Article
+    let text: String
+    let isTitle: Bool
+    let quickMode: Bool
+    let openDetail: (ReadingDetailRoute) -> Void
     @State private var selection: ReadingSelection?
     @State private var draft: Vocabulary?
     var body: some View {
-        let text = ReadingLayout.prose(isTitle ? article.title : article.body)
-        if !isTitle { Toggle("点词即收", isOn: $quickMode).font(.subheadline) }
         ReadingText(text: text, isTitle: isTitle, quickMode: quickMode, matches: ReadingMatches.find(in: text, vocabulary: model.snapshot.vocabulary, writing: model.snapshot.writing)) { item in
             selection = item
         } add: { expression, sentence, quick in
@@ -228,22 +256,25 @@ private struct ReadingLookup: View {
 
 private struct FigurePreview: View {
     let image: UIImage
+    let label: String
     var body: some View {
-        Image(uiImage: image).resizable().scaledToFit().accessibilityLabel("原文配图")
+        Image(uiImage: image).resizable().scaledToFit().accessibilityLabel(label)
     }
 }
 
 struct OriginalFigure: View {
-    let article: Article
+    let encodedImage: String?
+    var bundledArticleId: String? = nil
+    var label = "原文配图"
     @State private var expanded = false
     var body: some View {
         Group {
             if let image {
-                Button { expanded = true } label: { FigurePreview(image: image) }
+                Button { expanded = true } label: { FigurePreview(image: image, label: label) }
                     .buttonStyle(.plain)
                     .sheet(isPresented: $expanded) {
                         NavigationStack {
-                            FigurePreview(image: image)
+                            FigurePreview(image: image, label: label)
                                 .toolbar { Button("完成") { expanded = false } }
                         }
                     }
@@ -251,8 +282,7 @@ struct OriginalFigure: View {
         }
     }
     private var image: UIImage? {
-        guard article.kind == .original else { return nil }
-        if let encoded = article.imageBase64, let data = Data(base64Encoded: encoded),
+        if let encoded = encodedImage, let data = Data(base64Encoded: encoded),
            let source = CGImageSourceCreateWithData(data as CFData, nil),
            let preview = CGImageSourceCreateThumbnailAtIndex(source, 0, [
                kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -260,7 +290,7 @@ struct OriginalFigure: View {
                kCGImageSourceThumbnailMaxPixelSize: 2200
            ] as CFDictionary) {
             return UIImage(cgImage: preview)
-        } else if let url = Bundle.main.url(forResource: article.id, withExtension: "png") {
+        } else if let bundledArticleId, let url = Bundle.main.url(forResource: bundledArticleId, withExtension: "png") {
             return UIImage(contentsOfFile: url.path)
         }
         return nil

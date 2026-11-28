@@ -45,7 +45,7 @@ struct ArticleDetailView: View {
                         ReadingTextView(article: article, isTitle: true) { readingDetail = $0 }
                         Text("\(article.kind == .adapted ? "改编文章" : "原始文章") · \(ArticleNavigation.category(of: article))").font(.caption).foregroundStyle(.teal)
                         if article.kind == .original {
-                            OriginalFigure(article: article)
+                            OriginalFigure(encodedImage: article.imageBase64, bundledArticleId: article.id)
                         }
                         ReadingTextView(article: article) { readingDetail = $0 }
                             .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 10, trailing: 10))
