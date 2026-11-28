@@ -4,6 +4,7 @@ import Translation
 
 actor LibraryWorker {
     private var store: LibraryStore?
+    private var readingLexicon: ReadingLexicon?
     private func opened() throws -> LibraryStore {
         if let store { return store }
         let root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("KaoyanEnglish", isDirectory: true)
@@ -13,6 +14,12 @@ actor LibraryWorker {
             try FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: root.appendingPathComponent(filename).path)
         }
         #endif
+        guard let url = Bundle.main.url(forResource: "reading-lexicon", withExtension: "sqlite") else {
+            throw LibraryError.missing("离线英语词典")
+        }
+        let lexicon = try ReadingLexicon(url: url)
+        try result.backfillReadingLexicon(lexicon)
+        readingLexicon = lexicon
         store = result; return result
     }
     func snapshot() throws -> LibrarySnapshot {
@@ -57,7 +64,10 @@ actor LibraryWorker {
         guard let url = Bundle.main.url(forResource: "sample-package", withExtension: "json") else { throw LibraryError.missing("内置示例资料") }
         return [try opened().importData(Data(contentsOf: url))]
     }
-    func collect(_ word: Vocabulary) throws -> Vocabulary { try opened().collectForReading(word) }
+    func collect(_ word: Vocabulary) throws -> Vocabulary {
+        let store = try opened()
+        return try store.collectForReading(word, lexicon: readingLexicon)
+    }
     func fillTranslation(_ word: Vocabulary, _ gloss: String) throws {
         try opened().fillReadingTranslation(for: word, with: gloss)
     }

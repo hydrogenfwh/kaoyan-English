@@ -6,6 +6,45 @@ import XCTest
 #endif
 
 final class ReadingMatchesTests: StoreTestCase {
+    private func lexicon() throws -> ReadingLexicon {
+        #if SWIFT_PACKAGE
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("KaoyanEnglish/Resources/reading-lexicon.sqlite")
+        #else
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "reading-lexicon", withExtension: "sqlite"))
+        #endif
+        return try ReadingLexicon(url: url)
+    }
+
+    func testOfflineQuickCollectionUsesSurfacePronunciationAndDictionaryDefinition() throws {
+        let p = fixture()
+        _ = try store.importPackage(p)
+        let draft = Vocabulary(id: UUID().uuidString.lowercased(), expression: "dentures", meaning: "",
+                               sourceArticleIds: [p.articles[0].id], originalSentence: "She wears dentures.")
+        let word = try store.collectForReading(draft, lexicon: lexicon())
+        XCTAssertEqual(word.phonetic, "/ˈdɛntʃɝz/")
+        XCTAssertEqual(word.partOfSpeech, "名词")
+        XCTAssertTrue(word.englishDefinition?.contains("missing teeth") == true)
+        XCTAssertEqual(try store.vocabulary(id: word.id).englishDefinition, word.englishDefinition)
+    }
+
+    func testBackfillOnlyCompletesQuickRecordsAndPreservesEditedFields() throws {
+        let p = fixture()
+        _ = try store.importPackage(p)
+        var draft = Vocabulary(id: UUID().uuidString.lowercased(), expression: "denture", meaning: "",
+                               sourceArticleIds: [p.articles[0].id])
+        draft.phonetic = "my transcription"
+        let word = try store.collectForReading(draft)
+        let dictionary = try lexicon()
+        try store.backfillReadingLexicon(dictionary)
+        try store.backfillReadingLexicon(dictionary)
+        let saved = try store.vocabulary(id: word.id)
+        XCTAssertEqual(saved.phonetic, "my transcription")
+        XCTAssertEqual(saved.meaning, word.meaning)
+        XCTAssertNotNil(saved.englishDefinition)
+        XCTAssertNil(try store.vocabulary(id: p.vocabulary[0].id).englishDefinition)
+    }
+
     func testQuickCollectionPreservesContextAndManualEdits() throws {
         let p = fixture()
         _ = try store.importPackage(p)

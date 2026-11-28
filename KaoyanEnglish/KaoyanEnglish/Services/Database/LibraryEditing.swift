@@ -7,7 +7,7 @@ extension LibraryStore {
         let p = LearningPackage(packageId: UUID().uuidString.lowercased(), createdAt: Timestamp.now(), sources: [], articles: articles, vocabulary: vocabulary, questions: questions, writingExpressions: writing)
         try PackageValidator.validate(p, existing: snapshot())
     }
-    func collectForReading(_ draft: Vocabulary) throws -> Vocabulary {
+    func collectForReading(_ draft: Vocabulary, lexicon: ReadingLexicon? = nil) throws -> Vocabulary {
         try synchronized {
             let existing = try snapshot().vocabulary.first {
                 TextKey.normalize($0.expression) == TextKey.normalize(draft.expression)
@@ -15,13 +15,30 @@ extension LibraryStore {
                     && Set($0.sourceArticleIds) == Set(draft.sourceArticleIds)
             }
             if let existing { return existing }
-            var record = draft
+            var record = try lexicon?.fillingGaps(in: draft) ?? draft
             record.meaning = "待补释义"
             record.glossSource = "pending"
             let package = LearningPackage(packageId: UUID().uuidString.lowercased(), createdAt: Timestamp.now(),
                                           sources: [], articles: [], vocabulary: [record], questions: [], writingExpressions: [])
             _ = try importPackage(package)
             return record
+        }
+    }
+
+    func backfillReadingLexicon(_ lexicon: ReadingLexicon) throws {
+        try synchronized {
+            try db.transaction {
+                try db.execute("CREATE TABLE IF NOT EXISTS vocab.lexicon_updates (version INTEGER PRIMARY KEY)")
+                guard try db.rows("SELECT version FROM vocab.lexicon_updates WHERE version=1").isEmpty else { return }
+                for old in try records(Vocabulary.self, table: "vocab.records")
+                    where old.glossSource == "pending" || old.glossSource == "apple-translation" {
+                    let filled = try lexicon.fillingGaps(in: old)
+                    if filled != old {
+                        try db.execute("UPDATE vocab.records SET payload=? WHERE id=?", [try JSONCoding.string(filled), old.id])
+                    }
+                }
+                try db.execute("INSERT INTO vocab.lexicon_updates VALUES (1)")
+            }
         }
     }
 

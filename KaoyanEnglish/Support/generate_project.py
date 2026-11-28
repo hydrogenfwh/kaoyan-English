@@ -15,7 +15,7 @@ resources = sorted((root/'KaoyanEnglish/Resources').glob('*.*'))
 file_refs=[]
 for p in app_sources + tests + resources:
     rel = str(p.relative_to(root))
-    ref = obj(rel, f'isa = PBXFileReference; lastKnownFileType = {"sourcecode.swift" if p.suffix == ".swift" else "image.png" if p.suffix == ".png" else "text.json"}; path = {q(rel)}; sourceTree = SOURCE_ROOT;')
+    ref = obj(rel, f'isa = PBXFileReference; lastKnownFileType = {"sourcecode.swift" if p.suffix == ".swift" else {".png": "image.png", ".json": "text.json", ".sqlite": "file", ".txt": "text"}[p.suffix]}; path = {q(rel)}; sourceTree = SOURCE_ROOT;')
     file_refs.append(ref)
     obj('build:'+rel, f'isa = PBXBuildFile; fileRef = {ref};')
 app_prod=obj('app-product','isa = PBXFileReference; explicitFileType = wrapper.application; path = KaoyanEnglish.app; sourceTree = BUILT_PRODUCTS_DIR;')
