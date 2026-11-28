@@ -182,6 +182,7 @@ struct VocabularyEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                DictionaryImportSection(term: draft.expression, meaning: $draft.meaning)
                 Section("词汇与释义") {
                     TextField("原文出现的词形或表达", text: $draft.expression).textInputAutocapitalization(.never)
                     TextField("音标", text: optionalText($draft.phonetic))

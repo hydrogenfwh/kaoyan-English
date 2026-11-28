@@ -81,6 +81,7 @@ struct QuestionPracticeView: View {
     @EnvironmentObject private var model: LibraryViewModel
     @Environment(\.dismiss) private var dismiss
     let question: Question
+    @State private var articleExpanded = false
     @State private var session: QuestionSession
     @State private var deleting = false
     @State private var editing = false
@@ -92,7 +93,24 @@ struct QuestionPracticeView: View {
                 Text(question.type.title + (question.difficulty.map { " · 难度 \($0)/5" } ?? "")).font(.caption).foregroundStyle(.secondary)
                 Text(question.stem).font(.headline).textSelection(.enabled)
                 if let article = model.snapshot.articles.first(where: { $0.id == question.articleId }) {
-                    DisclosureGroup("阅读文章") { Text(article.body).lineSpacing(6).textSelection(.enabled) }
+                    Button {
+                        articleExpanded.toggle()
+                    } label: {
+                        HStack {
+                            Text("阅读文章")
+                            Spacer()
+                            Image(systemName: articleExpanded ? "chevron.up" : "chevron.down")
+                        }.contentShape(Rectangle())
+                    }
+                    .accessibilityValue(articleExpanded ? "已展开" : "已收起")
+                    if articleExpanded {
+                        Text(ReadingLayout.prose(article.body))
+                            .font(.callout)
+                            .lineSpacing(3)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 10, trailing: 10))
+                            .textSelection(.enabled)
+                    }
                 }
             }
             Section("独立作答") {
