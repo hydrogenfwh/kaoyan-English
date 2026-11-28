@@ -9,10 +9,23 @@ struct ReadingSelection: Identifiable {
     let edge: Edge
 }
 
+enum ReadingDetailRoute: Hashable {
+    case vocabulary(String)
+    case writing(String)
+
+    @ViewBuilder var destination: some View {
+        switch self {
+        case .vocabulary(let id): VocabularyDetailView(id: id)
+        case .writing(let id): WritingDetailView(id: id)
+        }
+    }
+}
+
 struct ReadingTextView: View {
     @EnvironmentObject private var model: LibraryViewModel
     let article: Article
     var isTitle = false
+    let openDetail: (ReadingDetailRoute) -> Void
     @AppStorage("tapToCollectWhileReading") private var quickMode = false
     @State private var selection: ReadingSelection?
     @State private var draft: Vocabulary?
@@ -28,8 +41,11 @@ struct ReadingTextView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .popover(item: $selection, attachmentAnchor: .rect(.rect(selection?.rect ?? .zero)), arrowEdge: selection?.edge ?? .bottom) { item in
-            ReadingLookup(match: item.match)
-                .presentationCompactAdaptation(.popover)
+            ReadingLookup(match: item.match) { route in
+                selection = nil
+                openDetail(route)
+            }
+            .presentationCompactAdaptation(.popover)
         }
         .sheet(item: $draft) { VocabularyEditor(initial: $0, isNew: true) }
     }
@@ -125,6 +141,7 @@ private struct ReadingText: UIViewRepresentable {
 private struct ReadingLookup: View {
     @EnvironmentObject private var model: LibraryViewModel
     let match: ReadingMatch
+    let openDetail: (ReadingDetailRoute) -> Void
     private var words: [VocabularyEntry] {
         VocabularyGrouping.entries(model.snapshot.vocabulary).filter { entry in
             entry.records.contains { match.vocabularyIDs.contains($0.id) }
@@ -172,7 +189,40 @@ private struct ReadingLookup: View {
                     }
                 }
             }.padding(18).frame(minWidth: 240, maxWidth: 340, alignment: .leading)
-        }.frame(maxHeight: 420)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            HStack {
+                Spacer()
+                if words.count + expressions.count == 1 {
+                    if let word = words.first {
+                        Button { openDetail(.vocabulary(word.id)) } label: { detailLabel("单词详情") }
+                    } else if let expression = expressions.first {
+                        Button { openDetail(.writing(expression.id)) } label: { detailLabel("表达详情") }
+                    }
+                } else if !words.isEmpty || !expressions.isEmpty {
+                    Menu {
+                        ForEach(words) { word in
+                            Button("词汇 · " + word.lemma) { openDetail(.vocabulary(word.id)) }
+                        }
+                        ForEach(expressions) { expression in
+                            Button("写作 · " + expression.expression) { openDetail(.writing(expression.id)) }
+                        }
+                    } label: { detailLabel("查看详情") }
+                }
+            }
+            .padding(.horizontal, 18)
+            .background(.bar)
+        }
+        .frame(maxHeight: 420)
+    }
+
+    private func detailLabel(_ title: String) -> some View {
+        HStack(spacing: 5) {
+            Text(title)
+            Image(systemName: "forward.end.fill").accessibilityHidden(true)
+        }
+        .font(.subheadline.weight(.semibold))
+        .frame(minHeight: 44)
     }
 }
 

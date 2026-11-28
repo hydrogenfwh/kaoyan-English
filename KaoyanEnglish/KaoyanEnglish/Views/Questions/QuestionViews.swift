@@ -30,6 +30,7 @@ struct QuestionLibraryView: View {
     }
 }
 struct ArticleDetailView: View {
+    @State private var readingDetail: ReadingDetailRoute?
     @EnvironmentObject private var model: LibraryViewModel
     @Environment(\.dismiss) private var dismiss
     let id: String
@@ -41,12 +42,12 @@ struct ArticleDetailView: View {
             if let article = model.snapshot.articles.first(where: { $0.id == id }) {
                 List {
                     Section {
-                        ReadingTextView(article: article, isTitle: true)
+                        ReadingTextView(article: article, isTitle: true) { readingDetail = $0 }
                         Text("\(article.kind == .adapted ? "改编文章" : "原始文章") · \(ArticleNavigation.category(of: article))").font(.caption).foregroundStyle(.teal)
                         if article.kind == .original {
                             OriginalFigure(article: article)
                         }
-                        ReadingTextView(article: article)
+                        ReadingTextView(article: article) { readingDetail = $0 }
                             .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 10, trailing: 10))
                     }
                     if let original = article.originalArticleId { OriginalArticleLinks(ids: [original]) }
@@ -72,12 +73,15 @@ struct ArticleDetailView: View {
                     .toolbar { Button("编辑文章") { editing = true } }
                     .sheet(isPresented: $editing) { ArticleEditor(initial: article) }
             } else { ContentUnavailableView("文章不存在", systemImage: "doc") }
-        }.confirmationDialog("仅可删除没有题目、词汇、表达或改编文章引用的文章。", isPresented: $deleting, titleVisibility: .visible) {
+        }
+        .navigationDestination(item: $readingDetail) { $0.destination }
+        .confirmationDialog("仅可删除没有题目、词汇、表达或改编文章引用的文章。", isPresented: $deleting, titleVisibility: .visible) {
             Button("删除文章", role: .destructive) { Task { if await model.delete(id, kind: .article) { dismiss() } } }
         }
     }
 }
 struct QuestionPracticeView: View {
+    @State private var readingDetail: ReadingDetailRoute?
     @EnvironmentObject private var model: LibraryViewModel
     @Environment(\.dismiss) private var dismiss
     let question: Question
@@ -104,8 +108,8 @@ struct QuestionPracticeView: View {
                     }
                     .accessibilityValue(articleExpanded ? "已展开" : "已收起")
                     if articleExpanded {
-                        ReadingTextView(article: article, isTitle: true)
-                        ReadingTextView(article: article)
+                        ReadingTextView(article: article, isTitle: true) { readingDetail = $0 }
+                        ReadingTextView(article: article) { readingDetail = $0 }
                             .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 10, trailing: 10))
                     }
                 }
@@ -160,7 +164,9 @@ struct QuestionPracticeView: View {
                     Button("编辑题目") { editing = true }
                 }
             }
-        }.navigationTitle("\(question.type.title)练习").navigationBarTitleDisplayMode(.inline)
+        }
+        .navigationDestination(item: $readingDetail) { $0.destination }
+        .navigationTitle("\(question.type.title)练习").navigationBarTitleDisplayMode(.inline)
             .toolbar { Menu { Button("删除题目", role: .destructive) { deleting = true } } label: { Image(systemName: "ellipsis.circle") } }
             .confirmationDialog("删除此题及其所有答题记录？", isPresented: $deleting, titleVisibility: .visible) {
                 Button("删除题目", role: .destructive) { Task { if await model.delete(question.id, kind: .question) { dismiss() } } }
