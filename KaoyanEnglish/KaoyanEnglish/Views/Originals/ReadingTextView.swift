@@ -1,7 +1,6 @@
 import ImageIO
 import SwiftUI
 import UIKit
-import Translation
 
 struct ReadingSelection: Identifiable {
     let id = UUID()
@@ -13,17 +12,18 @@ struct ReadingSelection: Identifiable {
 struct ReadingTextView: View {
     @EnvironmentObject private var model: LibraryViewModel
     let article: Article
+    var isTitle = false
     @AppStorage("tapToCollectWhileReading") private var quickMode = false
     @State private var selection: ReadingSelection?
     @State private var draft: Vocabulary?
     var body: some View {
-        let text = ReadingLayout.prose(article.body)
-        Toggle("点词即收", isOn: $quickMode).font(.subheadline)
-        ReadingText(text: text, quickMode: quickMode, matches: ReadingMatches.find(in: text, vocabulary: model.snapshot.vocabulary, writing: model.snapshot.writing)) { item in
+        let text = ReadingLayout.prose(isTitle ? article.title : article.body)
+        if !isTitle { Toggle("点词即收", isOn: $quickMode).font(.subheadline) }
+        ReadingText(text: text, isTitle: isTitle, quickMode: quickMode, matches: ReadingMatches.find(in: text, vocabulary: model.snapshot.vocabulary, writing: model.snapshot.writing)) { item in
             selection = item
         } add: { expression, sentence, quick in
             let word = Vocabulary(id: UUID().uuidString.lowercased(), expression: expression, meaning: "",
-                               sourceArticleIds: [article.id], originalSentence: sentence, topics: article.theme.map { [$0] })
+                               sourceArticleIds: [article.id], originalSentence: isTitle ? article.title : sentence, topics: article.theme.map { [$0] })
             if quick { Task { await model.quickCollect(word) } } else { draft = word }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -37,6 +37,7 @@ struct ReadingTextView: View {
 
 private struct ReadingText: UIViewRepresentable {
     let text: String
+    let isTitle: Bool
     let quickMode: Bool
     let matches: [ReadingMatch]
     let tapped: (ReadingSelection) -> Void
@@ -54,7 +55,9 @@ private struct ReadingText: UIViewRepresentable {
     func updateUIView(_ view: UITextView, context: Context) {
         context.coordinator.parent = self
         let style = NSMutableParagraphStyle(); style.lineSpacing = 3; style.paragraphSpacing = 8
-        let content = NSMutableAttributedString(string: text, attributes: [.font: UIFont.preferredFont(forTextStyle: .callout), .foregroundColor: UIColor.label, .paragraphStyle: style])
+        let descriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: isTitle ? .title2 : .callout)
+        let font = UIFont(descriptor: isTitle ? descriptor.withSymbolicTraits(.traitBold) ?? descriptor : descriptor, size: 0)
+        let content = NSMutableAttributedString(string: text, attributes: [.font: font, .foregroundColor: UIColor.label, .paragraphStyle: style])
         for (index, match) in matches.enumerated() {
             content.addAttributes([.link: URL(string: "kaoyan-lookup://entry/\(index)")!,
                                    .underlineStyle: NSUnderlineStyle.single.rawValue | NSUnderlineStyle.patternDash.rawValue,
@@ -219,25 +222,7 @@ struct OriginalFigure: View {
 struct TranslateSavedWord: View {
     @EnvironmentObject private var model: LibraryViewModel
     let word: Vocabulary
-    @State private var configuration: TranslationSession.Configuration?
-    @State private var status: String?
-
     var body: some View {
-        Button("补上系统译文") {
-            if configuration == nil {
-                configuration = .init(source: .init(identifier: "en"), target: .init(identifier: "zh-Hans"))
-            } else { configuration?.invalidate() }
-        }
-        .translationTask(configuration) { session in
-            do {
-                let response = try await session.translate(word.expression)
-                if TextKey.normalize(response.targetText) == TextKey.normalize(word.expression) {
-                    status = "系统未提供不同的译文，可在词汇详情补充。"
-                } else {
-                    await model.perform { try await model.worker.fillTranslation(word, response.targetText) }
-                }
-            } catch { status = "暂时无法翻译，生词已保留。" }
-        }
-        if let status { Text(status).font(.caption) }
+        Button("补上系统译文") { model.requestTranslation(word) }
     }
 }

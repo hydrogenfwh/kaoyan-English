@@ -41,7 +41,7 @@ struct ArticleDetailView: View {
             if let article = model.snapshot.articles.first(where: { $0.id == id }) {
                 List {
                     Section {
-                        Text(article.title).font(.title2.bold()).textSelection(.enabled)
+                        ReadingTextView(article: article, isTitle: true)
                         Text("\(article.kind == .adapted ? "改编文章" : "原始文章") · \(ArticleNavigation.category(of: article))").font(.caption).foregroundStyle(.teal)
                         if article.kind == .original {
                             OriginalFigure(article: article)
@@ -104,6 +104,7 @@ struct QuestionPracticeView: View {
                     }
                     .accessibilityValue(articleExpanded ? "已展开" : "已收起")
                     if articleExpanded {
+                        ReadingTextView(article: article, isTitle: true)
                         ReadingTextView(article: article)
                             .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 10, trailing: 10))
                     }

@@ -132,18 +132,46 @@ final class LibraryViewModel: ObservableObject {
         do {
             let word = try await worker.collect(draft)
             snapshot = try await worker.snapshot()
-            guard word.glossSource == "pending" else { return }
-            if #available(iOS 26.0, *) {
-                let english = Locale.Language(identifier: "en")
-                let chinese = Locale.Language(identifier: "zh-Hans")
-                guard await LanguageAvailability().status(from: english, to: chinese) == .installed else { return }
-                let session = TranslationSession(installedSource: english, target: chinese)
-                guard let result = try? await session.translate(word.expression) else { return }
-                try await worker.fillTranslation(word, result.targetText)
-                snapshot = try await worker.snapshot()
-            }
+            if #available(iOS 18.0, *) { requestTranslation(word) }
         } catch { message = error.localizedDescription }
     }
+    @Published private(set) var translationBatch: UUID?
+    private var translationQueue: [Vocabulary] = []
+
+    func requestTranslation(_ word: Vocabulary) {
+        guard word.glossSource == "pending", !translationQueue.contains(where: { $0.id == word.id }) else { return }
+        translationQueue.append(word)
+        if translationBatch == nil { translationBatch = UUID() }
+    }
+
+    @available(iOS 18.0, *)
+    func translateCollectedWords(_ session: TranslationSession, batch: UUID) async {
+        guard batch == translationBatch else { return }
+        defer {
+            if translationBatch == batch {
+                translationQueue.removeAll()
+                translationBatch = nil
+            }
+        }
+        do {
+            // UIKit presents Apple's consent/download UI through the SwiftUI-hosted session.
+            try await session.prepareTranslation()
+        } catch {
+            if !Task.isCancelled { message = "英中翻译尚未就绪。生词已保存，可以稍后点“补上系统译文”重试。" }
+            return
+        }
+        while let word = translationQueue.first, !Task.isCancelled {
+            do {
+                let result = try await session.translate(word.expression)
+                try await worker.fillTranslation(word, result.targetText)
+                snapshot = try await worker.snapshot()
+            } catch {
+                if !Task.isCancelled { message = "“" + word.expression + "”已保存，本次翻译未完成。" }
+            }
+            translationQueue.removeFirst()
+        }
+    }
+
     func favoriteVocabulary(ids: [String], value: Bool) async {
         await perform { try await worker.favoriteVocabulary(ids: ids, value: value) }
     }

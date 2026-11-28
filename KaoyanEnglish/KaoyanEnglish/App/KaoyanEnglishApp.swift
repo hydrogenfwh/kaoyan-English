@@ -1,11 +1,19 @@
 import SwiftUI
+import Translation
 
 @main
 struct KaoyanEnglishApp: App {
     @StateObject private var model = LibraryViewModel()
     var body: some Scene {
         WindowGroup {
-            RootView().environmentObject(model).task { await model.load() }
+            RootView().background {
+                if #available(iOS 18.0, *), let batch = model.translationBatch {
+                    Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
+                        .translationTask(source: .init(identifier: "en"), target: .init(identifier: "zh-Hans")) { session in
+                            await model.translateCollectedWords(session, batch: batch)
+                        }.id(batch)
+                }
+            }.environmentObject(model).task { await model.load() }
                 .onOpenURL { url in Task { await model.importFiles([url]) } }
         }
     }
