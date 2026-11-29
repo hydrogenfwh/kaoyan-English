@@ -190,12 +190,12 @@ private struct ReadingLookup: View {
                                 .accessibilityLabel(word.isFavorite(model.snapshot.favoriteVocabulary) ? "取消收藏" : "收藏词汇")
                             MasteryButton(key: "word:" + word.id)
                         }
-                        ForEach(word.phonetics, id: \.self) { Text($0).foregroundStyle(.secondary) }
                         ForEach(word.senses) { sense in
+                            PronunciationLines(records: sense.records, lemma: word.lemma)
                             ForEach(sense.englishDefinitions, id: \.self) { definition in
                                 Text(definition).font(.subheadline).foregroundStyle(.secondary)
                             }
-                            Text((sense.partOfSpeech.map { $0 + " · " } ?? "") + sense.meaning)
+                            Text(sense.meaning)
                             if sense.records.contains(where: { $0.glossSource == "apple-translation" }) { Text("系统参考译文").font(.caption).foregroundStyle(.secondary) }
                             if #available(iOS 18.0, *), let pending = sense.records.first(where: { $0.glossSource == "pending" }) {
                                 TranslateSavedWord(word: pending)

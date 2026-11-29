@@ -35,6 +35,32 @@ final class DictionaryRevisionTests: StoreTestCase {
         XCTAssertEqual(VocabularyGrouping.entries([words[0], explicit]).count, 1)
     }
 
+    func testPronunciationKeepsTheRecordedFormAndPartOfSpeechTogether() {
+        var noun = word("record", pos: "名词")
+        noun.phonetic = "/ˈrekɔːd/"
+        var verb = word("records", pos: "verb", lemma: "record")
+        verb.phonetic = "/rɪˈkɔːdz/"
+        XCTAssertEqual(VocabularyPronunciation.lines(for: [noun, verb, noun], lemma: "record"),
+                       ["/ˈrekɔːd/  n.", "records  /rɪˈkɔːdz/  v."])
+        XCTAssertEqual(VocabularyPronunciation.line(for: word("fine", pos: "形容词／副词")), "adj. / adv.")
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech("  vt. / vi. "), "vt. / vi.")
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech("proper noun"), "prop. n.")
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech("Custom tag"), "Custom tag")
+        noun.partOfSpeech = nil
+        XCTAssertEqual(VocabularyPronunciation.line(for: noun), "/ˈrekɔːd/")
+        XCTAssertNil(VocabularyPronunciation.line(for: word("record")))
+    }
+
+    func testOnlyDictionaryGeneratedPrefixesAlreadyShownBesideIPAAreHidden() {
+        var record = word("pot", pos: "名词／动词")
+        record.englishDefinition = "noun. a container\nverb. plant in a pot"
+        XCTAssertEqual(record.displayEnglishDefinition, record.englishDefinition)
+        record.glossSource = "apple-translation"
+        XCTAssertEqual(record.displayEnglishDefinition, "a container\nplant in a pot")
+        record.partOfSpeech = "noun"
+        XCTAssertEqual(record.displayEnglishDefinition, record.englishDefinition)
+    }
+
     func testKnownPluralsAndTensesNormalizeCaseAndWhitespace() {
         XCTAssertEqual(VocabularyGrouping.entries([word("dog"), word("DOGS")]).count, 1)
         XCTAssertEqual(VocabularyGrouping.entries([word("work", pos: "verb"), word("works", pos: "verb"), word("worked", pos: "verb"), word("working", pos: "verb")]).count, 1)

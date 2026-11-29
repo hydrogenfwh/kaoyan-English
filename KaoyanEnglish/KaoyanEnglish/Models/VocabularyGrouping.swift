@@ -13,27 +13,84 @@ struct VocabularyEntry: Identifiable {
         }
         return groups.keys.sorted().map { key in
             let values = groups[key]!.sorted { $0.id < $1.id }
-            return VocabularySense(id: key, meaning: values[0].meaning,
-                                   partOfSpeech: VocabularyGrouping.normalizedPartOfSpeech(values[0].partOfSpeech), records: values)
+            return VocabularySense(id: key, meaning: values[0].meaning, records: values)
         }
     }
     func isFavorite(_ ids: Set<String>) -> Bool { records.contains { ids.contains($0.id) } }
     var topics: [String] { Array(Set(records.flatMap { $0.topics ?? [] })).sorted() }
-    var phonetics: [String] { Array(Set(records.compactMap(\.phonetic).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })).sorted() }
 }
 
 struct VocabularySense: Identifiable {
     let id: String
     let meaning: String
-    let partOfSpeech: String?
     let records: [Vocabulary]
     var englishDefinitions: [String] {
-        Array(Set(records.compactMap(\.englishDefinition).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })).sorted()
+        Array(Set(records.compactMap(\.displayEnglishDefinition).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })).sorted()
     }
     static func key(meaning: String, partOfSpeech: String?) -> String {
         let pos = VocabularyGrouping.normalizedPartOfSpeech(partOfSpeech) ?? ""
         // Keep case, punctuation and internal whitespace in meanings: only identical text combines.
         return "\(pos.utf8.count):\(pos)\(meaning.utf8.count):\(meaning)"
+    }
+}
+
+extension Vocabulary {
+    var displayEnglishDefinition: String? {
+        guard let englishDefinition, glossSource == "pending" || glossSource == "apple-translation" else {
+            return englishDefinition
+        }
+        // The offline dictionary prefixes each POS group, with optional numbered senses on later lines.
+        var labels: [String] = []
+        let lines = englishDefinition.components(separatedBy: "\n").map { line -> String in
+            for pos in ["noun", "verb", "adj", "adv"] where line.hasPrefix(pos + ". ") {
+                labels.append(pos)
+                return String(line.dropFirst(pos.count + 2))
+            }
+            return line
+        }
+        guard labels.count > 1, VocabularyPronunciation.partOfSpeech(labels.joined(separator: "/")) ==
+                VocabularyPronunciation.partOfSpeech(partOfSpeech) else { return englishDefinition }
+        return lines.joined(separator: "\n")
+    }
+}
+
+/// Build labels from each saved occurrence so an inflection or homograph keeps its own pronunciation.
+enum VocabularyPronunciation {
+    private static let abbreviations = [
+        "名词": "n.", "动词": "v.", "及物动词": "vt.", "不及物动词": "vi.",
+        "形容词": "adj.", "副词": "adv.", "短语": "phr.",
+        "pronoun": "pron.", "代词": "pron.", "preposition": "prep.", "介词": "prep.",
+        "conjunction": "conj.", "连词": "conj.", "interjection": "interj.", "感叹词": "interj.",
+        "determiner": "det.", "限定词": "det.", "article": "art.", "冠词": "art.",
+        "proper noun": "prop. n.", "专有名词": "prop. n.", "plural noun": "pl. n.", "复数名词": "pl. n.",
+        "phrasal verb": "phr. v.", "短语动词": "phr. v.", "verb phrase": "v. phr.", "动词短语": "v. phr.",
+        "noun phrase": "n. phr.", "名词短语": "n. phr.", "adjective phrase": "adj. phr.", "形容词短语": "adj. phr.",
+        "adverb phrase": "adv. phr.", "副词短语": "adv. phr.", "习语": "idiom",
+        "verb (past participle)": "v. (p.p.)", "verb (gerund, as adjective)": "v. (-ing 作形容词)"
+    ]
+
+    static func partOfSpeech(_ raw: String?) -> String? {
+        let parts = (raw ?? "").components(separatedBy: CharacterSet(charactersIn: "/／、;；"))
+        let labels = parts.compactMap { part -> String? in
+            guard let key = VocabularyGrouping.normalizedPartOfSpeech(part) else { return nil }
+            return abbreviations[key] ?? part.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return labels.isEmpty ? nil : labels.joined(separator: " / ")
+    }
+
+    static func line(for record: Vocabulary, lemma: String? = nil) -> String? {
+        let ipa = record.phonetic?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let fields = [ipa, partOfSpeech(record.partOfSpeech)].compactMap { $0 }.filter { !$0.isEmpty }
+        guard !fields.isEmpty else { return nil }
+        var line = fields.joined(separator: "  ")
+        if let lemma, TextKey.normalize(record.expression) != lemma {
+            line = record.expression.trimmingCharacters(in: .whitespacesAndNewlines) + "  " + line
+        }
+        return line
+    }
+
+    static func lines(for records: [Vocabulary], lemma: String) -> [String] {
+        Array(Set(records.compactMap { line(for: $0, lemma: lemma) })).sorted()
     }
 }
 

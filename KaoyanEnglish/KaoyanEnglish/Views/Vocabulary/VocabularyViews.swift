@@ -1,5 +1,16 @@
 import SwiftUI
 
+struct PronunciationLines: View {
+    let records: [Vocabulary]
+    let lemma: String
+    var body: some View {
+        let lines = VocabularyPronunciation.lines(for: records, lemma: lemma)
+        if !lines.isEmpty {
+            Text(lines.joined(separator: "\n")).font(.subheadline).foregroundStyle(.secondary)
+        }
+    }
+}
+
 struct VocabularyListView: View {
     @EnvironmentObject private var model: LibraryViewModel
     @State private var search = ""
@@ -27,6 +38,7 @@ struct VocabularyListView: View {
                                 Text(entry.lemma).font(.headline)
                                 if entry.isFavorite(model.snapshot.favoriteVocabulary) { Image(systemName: "star.fill").foregroundStyle(.orange).font(.caption) }
                             }
+                            PronunciationLines(records: entry.records, lemma: entry.lemma)
                             Text(entry.senses.map(\.meaning).joined(separator: "；")).font(.subheadline).lineLimit(2)
                             Text("\(entry.senses.count) 个词义 · " + entry.topics.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                         }.padding(.vertical, 3)
@@ -55,22 +67,23 @@ struct VocabularyDetailView: View {
     var body: some View {
         Group {
             if let entry {
+                let senses = entry.senses
                 List {
                     Section {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(entry.lemma).font(.largeTitle.bold()).textSelection(.enabled)
-                            let pronunciations = pronunciationLabels(entry)
-                            if pronunciations.isEmpty {
-                                Text("音标未提供").font(.subheadline).foregroundStyle(.secondary)
-                            } else {
-                                ForEach(pronunciations, id: \.self) { Text($0).foregroundStyle(.secondary).textSelection(.enabled) }
+                            if senses.count == 1 {
+                                PronunciationLines(records: entry.records, lemma: entry.lemma).textSelection(.enabled)
                             }
                         }.padding(.vertical, 4).accessibilityIdentifier("vocabularyHeader")
                         Text("\(entry.senses.count) 个词义 · \(entry.records.count) 条来源记录").font(.caption).foregroundStyle(.secondary)
                     }
-                    ForEach(Array(entry.senses.enumerated()), id: \.element.id) { index, sense in
-                        Section("词义 \(index + 1) · \(sense.partOfSpeech ?? "词性未提供")") {
+                    ForEach(Array(senses.enumerated()), id: \.element.id) { index, sense in
+                        Section("词义 \(index + 1)") {
                             VStack(alignment: .leading, spacing: 8) {
+                                if senses.count > 1 {
+                                    PronunciationLines(records: sense.records, lemma: entry.lemma).textSelection(.enabled)
+                                }
                                 ForEach(sense.englishDefinitions, id: \.self) { definition in
                                     Text(definition).textSelection(.enabled)
                                 }
@@ -122,12 +135,6 @@ struct VocabularyDetailView: View {
             }
         }
     }
-    private func pronunciationLabels(_ entry: VocabularyEntry) -> [String] {
-        Array(Set(entry.records.compactMap { word -> String? in
-            guard let phonetic = word.phonetic, !phonetic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-            return TextKey.normalize(word.expression) == entry.lemma ? phonetic : "\(word.expression)  \(phonetic)"
-        })).sorted()
-    }
 }
 
 /// Each saved context remains independently editable. Old multi-source rows do not
@@ -141,9 +148,8 @@ private struct VocabularyContextView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("原文词形：\(record.expression)").font(.subheadline.bold()).textSelection(.enabled)
-            OptionalText(record.phonetic)
-            if let pos = record.partOfSpeech, !pos.isEmpty { Text("词性：" + pos).font(.caption).foregroundStyle(.secondary) }
-            if showDefinition, let definition = record.englishDefinition, !definition.isEmpty {
+            OptionalText(VocabularyPronunciation.line(for: record))
+            if showDefinition, let definition = record.displayEnglishDefinition, !definition.isEmpty {
                 Text(definition).font(.subheadline).textSelection(.enabled)
             }
             if let sentence = record.originalSentence, !sentence.isEmpty {
@@ -180,10 +186,12 @@ struct VocabularyEditor: View {
     @State private var draft: Vocabulary
     @State private var topics: String
     @State private var collocations: String
+    @State private var partOfSpeech: String
     let isNew: Bool
     let initialMeaning: String
     init(initial: Vocabulary, isNew: Bool) {
         initialMeaning = initial.meaning
+        _partOfSpeech = State(initialValue: VocabularyPronunciation.partOfSpeech(initial.partOfSpeech) ?? "")
         _draft = State(initialValue: initial); _topics = State(initialValue: (initial.topics ?? []).joined(separator: "，"))
         _collocations = State(initialValue: (initial.collocations ?? []).joined(separator: "\n")); self.isNew = isNew
     }
@@ -193,10 +201,14 @@ struct VocabularyEditor: View {
                 DictionaryImportSection(term: draft.expression, meaning: $draft.meaning)
                 Section("词汇与释义") {
                     TextField("原文出现的词形或表达", text: $draft.expression).textInputAutocapitalization(.never)
-                    TextField("音标", text: optionalText($draft.phonetic))
+                    HStack {
+                        TextField("音标", text: optionalText($draft.phonetic))
+                        TextField("词性（adj. 等）", text: $partOfSpeech)
+                            .accessibilityLabel("词性")
+                    }
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
                     TextField("英文释义", text: optionalText($draft.englishDefinition), axis: .vertical)
                     TextField("中文释义（不同措辞分别保留）", text: $draft.meaning, axis: .vertical)
-                    TextField("词性，例如 noun / verb / 形容词", text: optionalText($draft.partOfSpeech))
                     Picker("难度", selection: Binding(get: { draft.difficulty ?? 0 }, set: { draft.difficulty = $0 == 0 ? nil : $0 })) { Text("未提供").tag(0); ForEach(1...5, id: \.self) { Text("\($0)").tag($0) } }
                     TextField("主题，用逗号分隔；支持新增主题", text: $topics, axis: .vertical)
                 }
@@ -217,6 +229,10 @@ struct VocabularyEditor: View {
                     ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("保存") {
+                            if partOfSpeech != (VocabularyPronunciation.partOfSpeech(draft.partOfSpeech) ?? "") {
+                                let value = partOfSpeech.trimmingCharacters(in: .whitespacesAndNewlines)
+                                draft.partOfSpeech = value.isEmpty ? nil : value
+                            }
                             if draft.meaning != initialMeaning { draft.glossSource = nil }
                             draft.topics = splitTags(topics); draft.collocations = collocations.split(separator: "\n").map(String.init)
                             Task { if await model.perform({ try await model.worker.save(draft, isNew: isNew) }) { dismiss() } }
