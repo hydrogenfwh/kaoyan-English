@@ -108,6 +108,7 @@ struct VocabularyDetailView: View {
                             NavigationLink { VocabularyDetailView(id: other.id) } label: {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(other.lemma).font(.headline)
+                                    PronunciationLines(records: other.records, lemma: other.lemma)
                                     Text(other.senses.map(\.meaning).joined(separator: "；")).font(.caption).foregroundStyle(.secondary)
                                 }
                             }
@@ -182,6 +183,7 @@ private struct VocabularyContextView: View {
 
 struct VocabularyEditor: View {
     @EnvironmentObject private var model: LibraryViewModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.dismiss) private var dismiss
     @State private var draft: Vocabulary
     @State private var topics: String
@@ -201,9 +203,10 @@ struct VocabularyEditor: View {
                 DictionaryImportSection(term: draft.expression, meaning: $draft.meaning)
                 Section("词汇与释义") {
                     TextField("原文出现的词形或表达", text: $draft.expression).textInputAutocapitalization(.never)
-                    HStack {
+                    let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+                    layout {
                         TextField("音标", text: optionalText($draft.phonetic))
-                        TextField("词性（adj. 等）", text: $partOfSpeech)
+                        TextField(isNew ? "词性（可自动补）" : "词性", text: $partOfSpeech)
                             .accessibilityLabel("词性")
                     }
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -281,7 +284,12 @@ private struct MasteredLibrary: View {
             if !words.isEmpty {
                 Section("词汇") {
                     ForEach(words) { entry in
-                        NavigationLink(entry.lemma) { VocabularyDetailView(id: entry.id) }
+                        NavigationLink { VocabularyDetailView(id: entry.id) } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(entry.lemma).font(.headline)
+                                PronunciationLines(records: entry.records, lemma: entry.lemma)
+                            }
+                        }
                     }
                 }
             }

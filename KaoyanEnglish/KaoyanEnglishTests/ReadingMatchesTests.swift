@@ -28,7 +28,7 @@ final class ReadingMatchesTests: StoreTestCase {
         XCTAssertEqual(try store.vocabulary(id: word.id).englishDefinition, word.englishDefinition)
     }
 
-    func testBackfillOnlyCompletesQuickRecordsAndPreservesEditedFields() throws {
+    func testBackfillCompletesQuickRecordsAndPreservesEditedFields() throws {
         let p = fixture()
         _ = try store.importPackage(p)
         var draft = Vocabulary(id: UUID().uuidString.lowercased(), expression: "denture", meaning: "",
@@ -61,6 +61,59 @@ final class ReadingMatchesTests: StoreTestCase {
         try store.updateVocabulary(saved)
         try store.fillReadingTranslation(for: first, with: "假牙")
         XCTAssertEqual(try store.vocabulary(id: first.id).meaning, "义齿")
+    }
+
+    func testMissingPartOfSpeechOnImportManualAddQuickCollectAndReplay() throws {
+        let library = try LibraryStore(directory: directory.appendingPathComponent("enriched"), readingLexicon: lexicon())
+        var p = fixture()
+        p.vocabulary[0].expression = "implant"
+        p.vocabulary[0].originalSentence = "Advances in brain implants are encouraging."
+        let data = try JSONCoding.encoder().encode(p)
+        _ = try library.importData(data)
+        XCTAssertTrue(try library.importData(data).alreadyImported)
+        let implant = try library.vocabulary(id: p.vocabulary[0].id)
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech(implant.partOfSpeech), "n.")
+        XCTAssertEqual(implant.phonetic, p.vocabulary[0].phonetic)
+        XCTAssertEqual(implant.englishDefinition, p.vocabulary[0].englishDefinition)
+        var draft = Vocabulary(id: UUID().uuidString.lowercased(), expression: "dwell on", meaning: "细想", sourceArticleIds: [p.articles[0].id])
+        var manual = LearningPackage(packageId: UUID().uuidString.lowercased(), createdAt: Timestamp.now(), sources: [], articles: [], vocabulary: [draft], questions: [], writingExpressions: [])
+        _ = try library.importPackage(manual)
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech(try library.vocabulary(id: draft.id).partOfSpeech), "phr. v.")
+        draft.id = UUID().uuidString.lowercased()
+        draft.expression = "vigilance"
+        let quick = try library.collectForReading(draft)
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech(quick.partOfSpeech), "n.")
+        draft.id = UUID().uuidString.lowercased()
+        draft.expression = "unlisted-sample-expression"
+        draft.partOfSpeech = "形容词"
+        manual.packageId = UUID().uuidString.lowercased()
+        manual.vocabulary = [draft]
+        _ = try library.importPackage(manual)
+        let labeled = try library.vocabulary(id: draft.id)
+        XCTAssertEqual(labeled.partOfSpeech, "形容词")
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech(labeled.partOfSpeech), "adj.")
+    }
+
+    func testReviewedOverlookOccurrenceKeepsLaterUserEdits() throws {
+        let dictionary = try lexicon()
+        for edited in [false, true] {
+            let library = try LibraryStore(directory: directory.appendingPathComponent("review-\(edited)"))
+            var p = fixture()
+            p.vocabulary[0].id = "0bbc5268-fef4-4f3b-a540-8ac9c20e6cdd"
+            p.vocabulary[0].expression = "overlook"
+            p.vocabulary[0].partOfSpeech = "名词／动词"
+            p.vocabulary[0].originalSentence = "Consider what people often overlook."
+            p.vocabulary[0].createdAt = "2026-11-28T09:45:25Z"
+            p.vocabulary[0].updatedAt = edited ? "2026-11-29T09:45:25Z" : p.vocabulary[0].createdAt
+            _ = try library.importPackage(p)
+            try library.db.execute("CREATE TABLE vocab.lexicon_updates (version INTEGER PRIMARY KEY)")
+            try library.db.execute("INSERT INTO vocab.lexicon_updates VALUES (1), (2)")
+            try library.backfillReadingLexicon(dictionary)
+            try library.backfillReadingLexicon(dictionary)
+            let saved = try library.vocabulary(id: p.vocabulary[0].id)
+            XCTAssertEqual(saved.partOfSpeech, edited ? "名词／动词" : "verb")
+            XCTAssertEqual(saved.updatedAt, p.vocabulary[0].updatedAt)
+        }
     }
 
     func testTapTargetsSkipSavedPhrasesAndKeepCompoundWords() {

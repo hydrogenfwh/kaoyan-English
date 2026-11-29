@@ -66,22 +66,31 @@ enum VocabularyPronunciation {
         "phrasal verb": "phr. v.", "短语动词": "phr. v.", "verb phrase": "v. phr.", "动词短语": "v. phr.",
         "noun phrase": "n. phr.", "名词短语": "n. phr.", "adjective phrase": "adj. phr.", "形容词短语": "adj. phr.",
         "adverb phrase": "adv. phr.", "副词短语": "adv. phr.", "习语": "idiom",
-        "verb (past participle)": "v. (p.p.)", "verb (gerund, as adjective)": "v. (-ing 作形容词)"
+        "verb (past participle)": "v. (p.p.)", "verb (gerund, as adjective)": "v. (-ing, adj.)"
     ]
 
     static func partOfSpeech(_ raw: String?) -> String? {
         let parts = (raw ?? "").components(separatedBy: CharacterSet(charactersIn: "/／、;；"))
         let labels = parts.compactMap { part -> String? in
             guard let key = VocabularyGrouping.normalizedPartOfSpeech(part) else { return nil }
-            return abbreviations[key] ?? part.trimmingCharacters(in: .whitespacesAndNewlines)
+            if let label = abbreviations[key] { return label }
+            let components = key.replacingOccurrences(of: #"\s+(and|or)\s+"#, with: ",", options: .regularExpression)
+                .components(separatedBy: CharacterSet(charactersIn: ",，&"))
+            if components.count > 1 {
+                let labels = components.compactMap { component -> String? in
+                    guard let key = VocabularyGrouping.normalizedPartOfSpeech(component) else { return nil }
+                    return abbreviations[key] ?? (abbreviations.values.contains(key) ? key : nil)
+                }
+                if labels.count == components.count { return labels.joined(separator: " / ") }
+            }
+            return part.trimmingCharacters(in: .whitespacesAndNewlines)
         }
         return labels.isEmpty ? nil : labels.joined(separator: " / ")
     }
 
-    static func line(for record: Vocabulary, lemma: String? = nil) -> String? {
+    static func line(for record: Vocabulary, lemma: String? = nil) -> String {
         let ipa = record.phonetic?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let fields = [ipa, partOfSpeech(record.partOfSpeech)].compactMap { $0 }.filter { !$0.isEmpty }
-        guard !fields.isEmpty else { return nil }
+        let fields = [ipa, partOfSpeech(record.partOfSpeech) ?? "词性待补"].compactMap { $0 }.filter { !$0.isEmpty }
         var line = fields.joined(separator: "  ")
         if let lemma, TextKey.normalize(record.expression) != lemma {
             line = record.expression.trimmingCharacters(in: .whitespacesAndNewlines) + "  " + line
@@ -90,7 +99,7 @@ enum VocabularyPronunciation {
     }
 
     static func lines(for records: [Vocabulary], lemma: String) -> [String] {
-        Array(Set(records.compactMap { line(for: $0, lemma: lemma) })).sorted()
+        Array(Set(records.map { line(for: $0, lemma: lemma) })).sorted()
     }
 }
 

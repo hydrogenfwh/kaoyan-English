@@ -51,6 +51,7 @@ struct OriginalAssociatedSections: View {
                 NavigationLink { VocabularyDetailView(id: word.id) } label: {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(word.lemma).font(.headline)
+                        PronunciationLines(records: word.records, lemma: word.lemma)
                         Text(Array(Set(word.records.map(\.meaning))).sorted().joined(separator: "；"))
                             .font(.subheadline).foregroundStyle(.secondary)
                     }

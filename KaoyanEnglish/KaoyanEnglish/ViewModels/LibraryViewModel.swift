@@ -4,22 +4,20 @@ import Translation
 
 actor LibraryWorker {
     private var store: LibraryStore?
-    private var readingLexicon: ReadingLexicon?
     private func opened() throws -> LibraryStore {
         if let store { return store }
         let root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("KaoyanEnglish", isDirectory: true)
-        let result = try LibraryStore(directory: root)
+        guard let url = Bundle.main.url(forResource: "reading-lexicon", withExtension: "sqlite") else {
+            throw LibraryError.missing("离线英语词典")
+        }
+        let lexicon = try ReadingLexicon(url: url)
+        let result = try LibraryStore(directory: root, readingLexicon: lexicon)
         #if os(iOS)
         for (_, filename) in DatabaseSchema.files {
             try FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: root.appendingPathComponent(filename).path)
         }
         #endif
-        guard let url = Bundle.main.url(forResource: "reading-lexicon", withExtension: "sqlite") else {
-            throw LibraryError.missing("离线英语词典")
-        }
-        let lexicon = try ReadingLexicon(url: url)
         try result.backfillReadingLexicon(lexicon)
-        readingLexicon = lexicon
         store = result; return result
     }
     func snapshot() throws -> LibrarySnapshot {
@@ -66,7 +64,7 @@ actor LibraryWorker {
     }
     func collect(_ word: Vocabulary) throws -> Vocabulary {
         let store = try opened()
-        return try store.collectForReading(word, lexicon: readingLexicon)
+        return try store.collectForReading(word)
     }
     func fillTranslation(_ word: Vocabulary, _ gloss: String) throws {
         try opened().fillReadingTranslation(for: word, with: gloss)

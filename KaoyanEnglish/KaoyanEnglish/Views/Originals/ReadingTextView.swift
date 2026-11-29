@@ -89,6 +89,7 @@ private struct ReadingText: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
     func makeUIView(context: Context) -> UITextView {
         let view = UITextView()
+        view.accessibilityIdentifier = isTitle ? "articleTitleText" : "articleBodyText"
         view.isEditable = false; view.isScrollEnabled = false; view.isSelectable = true
         view.backgroundColor = .clear; view.textContainerInset = .zero
         view.textContainer.lineFragmentPadding = 0; view.delegate = context.coordinator

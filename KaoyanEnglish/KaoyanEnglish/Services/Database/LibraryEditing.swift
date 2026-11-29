@@ -15,7 +15,7 @@ extension LibraryStore {
                     && Set($0.sourceArticleIds) == Set(draft.sourceArticleIds)
             }
             if let existing { return existing }
-            var record = try lexicon?.fillingGaps(in: draft) ?? draft
+            var record = try (lexicon ?? readingLexicon)?.fillingGaps(in: draft) ?? draft
             record.meaning = "待补释义"
             record.glossSource = "pending"
             let package = LearningPackage(packageId: UUID().uuidString.lowercased(), createdAt: Timestamp.now(),
@@ -29,15 +29,26 @@ extension LibraryStore {
         try synchronized {
             try db.transaction {
                 try db.execute("CREATE TABLE IF NOT EXISTS vocab.lexicon_updates (version INTEGER PRIMARY KEY)")
-                guard try db.rows("SELECT version FROM vocab.lexicon_updates WHERE version=1").isEmpty else { return }
-                for old in try records(Vocabulary.self, table: "vocab.records")
-                    where old.glossSource == "pending" || old.glossSource == "apple-translation" {
-                    let filled = try lexicon.fillingGaps(in: old)
+                let versions = try db.rows("SELECT version FROM vocab.lexicon_updates").compactMap { $0["version"] }
+                guard !versions.contains("3") else { return }
+                for old in try records(Vocabulary.self, table: "vocab.records") {
+                    var draft = old
+                    if versions.contains("2") {
+                        // The first device pass returned both WordNet classes for this unedited
+                        // occurrence in the AI and ordinary moments package. Leave user edits alone.
+                        guard old.id == "0bbc5268-fef4-4f3b-a540-8ac9c20e6cdd", old.expression == "overlook",
+                              old.partOfSpeech == "名词／动词", old.createdAt != nil, old.createdAt == old.updatedAt,
+                              old.originalSentence?.contains("what people often overlook") == true else { continue }
+                        draft.partOfSpeech = nil
+                    }
+                    let legacyQuickWord = old.glossSource == "pending" || old.glossSource == "apple-translation"
+                    let filled = try !versions.contains("1") && legacyQuickWord
+                        ? lexicon.fillingGaps(in: draft) : lexicon.completingPartOfSpeech(in: draft)
                     if filled != old {
                         try db.execute("UPDATE vocab.records SET payload=? WHERE id=?", [try JSONCoding.string(filled), old.id])
                     }
                 }
-                try db.execute("INSERT INTO vocab.lexicon_updates VALUES (1)")
+                try db.execute("INSERT OR IGNORE INTO vocab.lexicon_updates VALUES (1), (2), (3)")
             }
         }
     }

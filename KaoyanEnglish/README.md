@@ -202,6 +202,6 @@ try restored.checkIntegrity()
 
 打开正文的“点词即收”后，轻点未标注的英文词即可保存词形、例句和来源，再点虚线查看。短语可长按选中后点“快速收词”。标题同样支持选词与轻点收词。iOS 18 及以上会在收词后准备英中翻译，缺少语言包时由系统请求确认下载；准备好后按顺序补译。取消或失败时保留生词，可点“补上系统译文”重试。iOS 17 保留手动补义。手动释义和牛津词典截图仍可在编辑页使用。
 
-快速收词在本机查询只读的 reading-lexicon.sqlite。美式 IPA 取自 ipa-dict 的 en_US 表；按原文词形查询，不把原形读音当作屈折词形的读音。英文释义使用 WordNet 3.0 每个匹配词性最多两条优先义，语境可辅助确定词性，参考义可在编辑页调整。少数已有文章中的专名与复合词有编辑补注。更新后仅为标记为快速收词的旧记录补空白字段。词典缺项时保留为空。
+快速收词在本机查询只读的 reading-lexicon.sqlite。美式 IPA 取自 ipa-dict 的 en_US 表；按原文词形查询，不把原形读音当作屈折词形的读音。英文释义使用 WordNet 3.0 每个匹配词性最多两条优先义，语境可辅助确定词性，参考义可在编辑页调整。少数已有文章中的专名与复合词有编辑补注。JSON 导入、手动新增和快速收词都会保留已填词性，留空时按原句和离线词典补全。已有词汇也会补缺。词性与对应词形的音标同排显示，如 `/ˈprɪstiːn/  adj.`。无法识别的词或短语显示“词性待补”，可在详情里点“编辑此词义与来源”填写。
 
 资源生成脚本位于 Support/build_reading_lexicon.py。输入为 nltk/nltk_data 的 wordnet.zip（gh-pages 提交 550b6625bcef1f2abff2ff770a5a0d272c9c6b2a）和 open-dict-data/ipa-dict 的 data/en_US.txt（提交 972cd67dd5f96bc5660e28070cde26e3928abcd7）；随包授权见 KaoyanEnglish/Resources/ReadingLexicon-Licenses.txt。

@@ -7,8 +7,10 @@ final class LibraryStore {
     let directory: URL
     let db: SQLiteConnection
     let lock = NSRecursiveLock()
-    init(directory: URL) throws {
+    let readingLexicon: ReadingLexicon?
+    init(directory: URL, readingLexicon: ReadingLexicon? = nil) throws {
         self.directory = directory
+        self.readingLexicon = readingLexicon
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         db = try SQLiteConnection(url: directory.appendingPathComponent("questions.sqlite"))
         try db.execute("ATTACH DATABASE ? AS vocab", [directory.appendingPathComponent("vocabulary.sqlite").path])
@@ -113,6 +115,7 @@ final class LibraryStore {
                     }
                 }
                 for var v in package.vocabulary {
+                    if let readingLexicon { v = try readingLexicon.completingPartOfSpeech(in: v) }
                     let incomingId = v.id
                     let saved = try records(Vocabulary.self, table: "vocab.records")
                     let sameSense = saved.contains {

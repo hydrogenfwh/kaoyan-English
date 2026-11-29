@@ -45,10 +45,13 @@ final class DictionaryRevisionTests: StoreTestCase {
         XCTAssertEqual(VocabularyPronunciation.line(for: word("fine", pos: "形容词／副词")), "adj. / adv.")
         XCTAssertEqual(VocabularyPronunciation.partOfSpeech("  vt. / vi. "), "vt. / vi.")
         XCTAssertEqual(VocabularyPronunciation.partOfSpeech("proper noun"), "prop. n.")
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech("形容词，副词"), "adj. / adv.")
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech("noun and verb"), "n. / v.")
+        XCTAssertEqual(VocabularyPronunciation.partOfSpeech("verb (gerund, as adjective)"), "v. (-ing, adj.)")
         XCTAssertEqual(VocabularyPronunciation.partOfSpeech("Custom tag"), "Custom tag")
         noun.partOfSpeech = nil
-        XCTAssertEqual(VocabularyPronunciation.line(for: noun), "/ˈrekɔːd/")
-        XCTAssertNil(VocabularyPronunciation.line(for: word("record")))
+        XCTAssertEqual(VocabularyPronunciation.line(for: noun), "/ˈrekɔːd/  词性待补")
+        XCTAssertEqual(VocabularyPronunciation.line(for: word("record")), "词性待补")
     }
 
     func testOnlyDictionaryGeneratedPrefixesAlreadyShownBesideIPAAreHidden() {

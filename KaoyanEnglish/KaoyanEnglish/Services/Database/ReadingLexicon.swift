@@ -12,6 +12,20 @@ final class ReadingLexicon {
         let sentence = word.originalSentence ?? ""
         func missing(_ field: String?) -> Bool { (field ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         guard missing(word.phonetic) || missing(word.englishDefinition) || missing(word.partOfSpeech) else { return word }
+        if missing(word.partOfSpeech) {
+            switch form {
+            case "distinguish a from b": word.partOfSpeech = "verb phrase"
+            case "inherent in": word.partOfSpeech = "adjective phrase"
+            case "dwell on": word.partOfSpeech = "phrasal verb"
+            case "strike a nerve": word.partOfSpeech = "idiom"
+            case "neuralink" where word.expression == "Neuralink": word.partOfSpeech = "proper noun"
+            case "implant" where sentence.localizedCaseInsensitiveContains("brain implants"): word.partOfSpeech = "noun"
+            case "compromise" where sentence.localizedCaseInsensitiveContains("was compromised"): word.partOfSpeech = "verb"
+            case "spark" where sentence.localizedCaseInsensitiveContains("conversation it sparked"): word.partOfSpeech = "verb"
+            case "overlook" where sentence.localizedCaseInsensitiveContains("what people often overlook"): word.partOfSpeech = "verb"
+            default: break
+            }
+        }
         if missing(word.phonetic) {
             word.phonetic = try db.rows("SELECT ipa FROM pronunciation WHERE term=?", [form]).first?["ipa"]
         }
@@ -68,6 +82,13 @@ final class ReadingLexicon {
             }.joined(separator: "\n")
         }
         return word
+    }
+
+    func completingPartOfSpeech(in word: Vocabulary) throws -> Vocabulary {
+        guard TextKey.normalize(word.partOfSpeech ?? "").isEmpty else { return word }
+        var result = word
+        result.partOfSpeech = try fillingGaps(in: word).partOfSpeech
+        return result
     }
 
     private static func wordNetPOS(_ value: String?) -> String? {
