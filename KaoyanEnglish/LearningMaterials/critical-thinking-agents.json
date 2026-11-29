@@ -1,0 +1,881 @@
+{
+  "schema_version": "1.0",
+  "package_id": "20e17899-3d1d-4d4b-ad2a-64c3fe7129f0",
+  "created_at": "2026-11-29T12:14:39+08:00",
+  "sources": [
+    {
+      "id": "0602d7c2-2be7-4f26-81e4-748963980640",
+      "title": "Critical thinking when agents do the work",
+      "url": "https://x.com/addyosmani/status/2117512471930167377?a=7Z-dIgKL7aJdchcEB3E&s=46",
+      "note": "Text pasted by the learner from the linked X post (dated 11月3日; year not shown, and the date line is left out of the body). The page itself could not be opened, so the transcription follows the pasted text only. Several inline-link phrases were missing from the paste (for example after 'coined by', 'At the bottom:' and 'has written about'); those gaps are preserved as pasted rather than filled in."
+    }
+  ],
+  "articles": [
+    {
+      "id": "34ee1d54-005a-4dfa-b8ee-64319bd31e62",
+      "title": "Critical thinking when agents do the work",
+      "body": "Critical thinking when agents do the work\n\nBack in the day, critical thinking was taught as approaching new info with humble curiosity and a healthy dose of skepticism - take in different views, form your own opinion. Still true, but increasingly, nothing in my day-to-day forces critical thinking on me now that so much of my work runs through agents. For the engineers and product people who have fully bought into agentic workflows (running multiple sessions in parallel and expecting the models to improve), I'm here to say: I'm a big fan of these tools. I'm not writing this to advocate for less agentic workflows.\n\nMy goal is to help you maintain critical thinking in a world where it's easy to offload anything to an agent.\n\nIn the past, most of our cognitive and aesthetic processing happened in the space between question and answer. That space is now measured in seconds. The more you use agentic workflows, the more difficult it becomes (though not in the way I think people expected): as the models improve, the percentage of obvious errors is lower. Many (most?) outputs will be well-written and mostly correct, but they won't demand a second look.\n\nEven if you are running many agents at a time, you still only have one pair of eyes on the outputs.\n\nYou have to build critical thinking into your day, because by default nothing will do it for you.\n\nPart of the reason it's hard to self-correct for this is that agentic workflows are pleasant. Getting fast, pleasant, often-correct answers is refreshing in a busy day, but that's also why it's easy to relax your vigilance.\n\nOffloading, deferral and surrender\n\nWhen discussing this with people, I describe it as a spectrum:\n\nAt the top: cognitive offloading, the act of delegating tasks to the AI, but maintaining ownership of the result. I do this all day. You should, too. In the middle: deferral, where the output of the tool becomes your new input; the result has ceased to be a hypothesis. At the bottom:  - the AI's output quietly becomes your own, you feel no need to check it.\n\nCognitive surrender is a term coined by  at Wharton. It fits neatly what I've been seeing: as trust (or laziness) increases, people drift down the spectrum. The transition is rarely observed, because the steps are each gradual and seem reasonable. You read the last answer well, so you skim the next one. You just scan the skeleton of the one after that. Then you get asked about a line and can't explain it, even with your agent's help.\n\nThat's cognitive surrender. It's how cognitive debt accumulates. It's usually discovered when you try to apply a mental model of the system and it doesn't exist.  has written about how this shows up in teams as an eroding understanding of a shared system theory. I've written about the code equivalent,  (a term coined by Jeremy Twei). In the moment, it's completely invisible. The codebase looks pristine and the tests pass. It doesn't become obvious until you have to make a change to the system and realize that nobody understands it anymore. The same applies when you've read the table of contents of a strategy doc or spec and signed off on it.\n\nTo be clear, I'm not advocating for the impossible. It's impossible to maintain the full mental model of a large modern codebase. that they rebuild understanding on demand: when they need to understand a part, they ask Claude to explain that slice, rather than holding the full model in their heads. As I've, this sort of debt is more recoverable than most engineers expect. You don't need to maintain the full model as long as you can rebuild it locally as needed. You just need to know what you don't have.\n\nWhere the stakes are low, feel free to delegate entirely. When you can't explain the answer to a question, even by way of your agent, you've ceded ownership. \n\nThis isn't always a problem, either. Just recently, I was recording a course and had to select one out of three similarly-rated hotels to use as a recording location. I didn't have time to manually review all the reviews, so I delegated the decision to an AI. It worked, and I'd do the same thing again. However, I wouldn't do that when deciding how to invest our money, how to advise our kids on their careers, or at work: what we should build, what changes affect what users, whether it's safe to ship. Take the handoff where being wrong is cheap, keep the reasoning where others will have to deal with the consequences.\n\nThe questions I ask myself\n\nWhen I didn't know what I thought, I'd usually go back to a basic list of questions like these: How do I know that I'm working on the right problem? How do I know that I'm solving it the right way? Is there evidence that supports my conclusion? How do I know that I'm finished? Most times, this is just . When written out, it looks absurdly child-like, but it forces you to think in terms of categories that you'd otherwise ignore. These days, it's too easy to simply skip all of this and ask your agent what it thinks you should do. These are the new versions of these questions that I ask myself now.\n\nDid I formulate a hypothesis before asking? Before I run an agent on any non-trivial task, I write down, even just in my head, what I think the answer might be. It's OK if it's a bad guess. You're always welcome to change your mind in light of new information. Once you've read a well-written response, though, it's hard to imagine any other possibility. If you have no guidance whatsoever, ask for what Thariq Shihipar calls a : give the model what you know and have it find your unknown unknowns.\n\nAm I asking it to help me think or to offload thinking from me? Both are OK, as long as you know which one you're doing.\n\nWhat would have to be true for this to be wrong? Then go find out. A model's self-assessment of confidence is much less valuable than an actual test you can perform, so give it one.\n\nHave I heard the counter argument from a different angle? When I've taken a hard stance on something that's somewhat open-ended, I'll ask more than one model to argue the opposite side, then review the output and form my own opinion. This takes longer, but I end up knowing much more about the subject.\n\nWould I bet on this in front of the person who has to maintain it? This applies to code and to anything else that you're delivering. I believe that this is the bar for answerability.\n\nWhat am I no longer practicing? Maybe it's some of the routine debugging. I'm OK with letting some of that go, but I want it to be intentional.\n\nVerification as a habit\n\nI've been writing a lot about verification lately because I believe that . When you give an agent the means to verify what it's doing, whether that be by way of end-to-end tests, property tests, or by way of actual app interactions, it can make a change, run the verification test, read the output, and attempt again all before you've looked at anything. This is what Boris Cherny calls  and I believe that this is one of the most critical components of achieving great results. Rather than reading every line, you'll be building these loops and reviewing the evidence.\n\nYou can also surrender verification. \"Is there evidence that supports my conclusion?\" becomes \"Did the check turn green?\" Agents make it so cheap to create tests that you'll see a lot of green, and you could have a passing test that doesn't catch a broken feature. If the test is written with the same mistake as the feature, it'll pass. And a green check only conveys one property. It's too easy to imagine it covers everything.\n\nWhen a check goes green, ask what it proved. Then ask what it didn't.\n\nDefine \"verified\" upfront, because post-facto, you'll rationalize any outcome. \n\nThe finish line for agent work should be something tangible: a test passing, a screenshot, a log or trace. This ensures that the criteria for finishing the work is factual, and not up for interpretation (and surrender) based on something like \"it looks like it's done.\" When you receive a finish notification from an agent, before you look at the summary, first review the code snippet of the command executed and its output.\n\nClaude Code can also self-critique (via a subagent in a fresh context) its own work as a sanity check, and it's worth baking that into the loop so it runs every time, not just when you remember. I still ask at the end \"Did I miss anything?\" That sounds silly, but so often, when I finish some complex feature work using a frontier model, look at it, review it, and then ask, \"Did I miss anything?\" It will then come back with two or three more things. That's why I always ask.\n\nNone of this needs to be the norm, of course; knowing when to go deep is a skill. My favorite rule of thumb from our  is: \"If you can't say what the checks would miss, ask for a real review rather than a quick approval.\"\n\nThis applies beyond code as well. If an agent has synthesized fifty customer calls for you, or a competitive analysis, check a couple of the source documents to make sure the summary is accurate. Check a number that your recommendation depends on to make sure it's being calculated correctly.\n\nAgents have made verification cheap to set up. What's difficult for you is knowing what good verification looks like.\n\nActually paying attention to what's generated\n\nSay an agent gives you a 600-line PR. You roughly look at the structure. You don't read every line. The variable names look reasonable and the tests pass, so you approve it. But somewhere in the middle there's a subtle ordering change in a transaction boundary, or a flipped default on an edge case you never thought about. You did review it, I guess, but only for what you already knew you'd find.\n\nWriting code and reviewing it are different skills, and . So read the diff as if the AI didn't write it, and then look past the diff at what the agent decided. Over a long session it makes a lot of small decisions for you: the defaults, what's out of scope, which requirement it reinterprets when two of them clash.\n\nYou won't see any of that in a summary that says everything went well, so ask it to list the decisions and assumptions it made. Then quiz yourself. Pick a few lines at random and ask, what about this line? What about that one? For a document, close it and try to write out the main argument from memory. Some have a habit I like for long sessions: have Claude write a report on the change, and then give you a quiz at the bottom, where the rule is \n\nUnderstand what you're shipping well enough to defend it. Because at some point, someone could ask.\n\nAgents can also guard your attention. For example, I have an open source project that receives a lot of pull requests. I'll use agents to help determine what's incoming, what's contrary to our guidelines, and where my attention is likely required. I rarely let the agents self-determine this, but they can narrow it down to where I should focus my attention, and then I can actually think about whether these changes are solving the right problem in the right way.\n\nThen there's volume, and you have to be honest with yourself about it. I've called this . It's the gap between what your agents generate and what you'd feel comfortable putting your name on. If finished work is piling up faster than you can get through it, another session won't help until you've fixed that: tighten the checks so less of it needs you, or slow down.\n\nWhen you're producing more than you can stand behind, you're no longer reviewing. You're hoping.\n\nQuality in, quality out\n\nThe human mental model is still involved, but instead of in the middle, it's at the front and end. You're putting your energy into the front-end of the task description and context, as well as the back-end of reviewing the output. This is why good input is so important to the quality of output, and I view good prompting as a critical thinking skill.\n\nHistorically, if you made a non-specific request, someone would challenge it, and you might realize, \"Oh wait, I actually didn't figure this out.\" An agent often won't stop you there. It fills in what you left out and hands back something that looks done, even though the idea behind it is still fuzzy. I've written about this as , the implicit goals, constraints and rationale that may exist in artifacts you didn't write. Unlike other kinds of debt, nobody else can fix this one for you. The intent has to come from you.\n\nYour prompt is a reflection of your understanding of the problem, and if you can't express it clearly, it may not be clear in your own mind.\n\nWrite your own request brief in your own words before you ask for help. Describe the audience, out-of-scope items, and the definition of done. When your second round of corrections hasn't got you there, stop tweaking and rewrite your prompt.\n\nYou can have the agent help you with this too. I like the distinction Andy Clark makes between delegating to an AI system and  with it. In the latter case, you're in a virtuous cycle of mutual amplification: your prompts sharpen your output, sharpen your next prompt and sharpen your mental model of the problem. If it's not clear, ask the agent to interview you about what it doesn't understand. If you close the session having refined your own mental model, that's a sign of success.\n\nAlso be careful about the input. It's easy for each agent to just pass the previous agent's summary into its context, and before long the third agent hasn't read the original document.\n\nYou also need your own standards for output. I've played around with AI in lots of different creative mediums, and most of it never gets shown because it doesn't meet my standards. Things are all coming out nicely formatted and confident, so polish is no longer a useful signal.\n\nAI may have made it faster to produce, but if I wouldn't feel comfortable attributing the output to myself, I won't output it.\n\nWhen something doesn't meet your standards, note why in shared config, a hook or a test so that it doesn't happen again. That's how , and noting why something didn't make the cut is good practice on its own.\n\n\"But the models will be better at this than me\"\n\nIf you're as bullish on the future of this space as many people around me are, you've probably had this thought for a couple of sections. In a year or two, the model will be able to detect what I'd be able to detect, so why bother maintaining the skill?\n\nYou may be right on a lot of that detection, and I've been arguing for increasingly pushing detection to agents myself. But here's why I think it still matters: at the end of the day, someone is responsible for what ships. Regardless of how much AI helped, .\n\nThe question of how much to trust an agent for any given task is itself a judgment call. Part of staying calibrated is reviewing the work, because what the models get wrong keeps changing. Anthropic's own research on its engineers and researchers  as the paradox of supervision: \"supervising Claude requires the very coding skills that may atrophy from AI overuse.\"\n\nThese are some of the things that matter most to me and that a better model won't solve: what are you building, why is it worth it, who does it impact and what are you willing to sacrifice? Those are all questions you need to answer. An agent can be helpful in working them through, and I would like it to be, but ultimately they're still yours.\n\nYou may offload the work and much of the auditing, but not the accountability.\n\nPractices for the everyday\n\nYou don't need to do all this rigorously. Just plug in what works for your workflow.\n\nOnce a week, write a bit of code without an agent, or do one real thing that would suck if you forgot how to do it. (I've , but I don't mean it as a moral one.) Once a month, write down what you've stopped doing and decide which of those you're okay not doing.  remains as valid as ever: How lost would you be if AI didn't exist?\n\nIf something is above your comprehension, go learn it. If I'm writing and I run into a phrase I haven't seen before, I could Google a one-line explanation and include it. I prefer to do a little research to properly understand it, so I can see where it fits.\n\nChecking the machine properly is real work, and pretending otherwise is how teams end up not doing it. It isn't free, so schedule it as a line item and you'll actually get it done.\n\nSkills that you stop exercising are going to go away, and probably faster than you might guess. Keep doing the ones you're not willing to let go.\n\nWhat to bring with you\n\nBe intentional. An agent can quiz you, interview you and show you its evidence, but only if you set that up. So set it up.\n\nBe honest about your place on the spectrum. If you can't explain the answer, even with an agent's help, you've surrendered it.\n\nHave a hypothesis. Formulate one before asking, even if it's bad.\n\nA green check means one thing. What did it check? What did it not check?\n\nLook for evidence. Read what it ran and what it returned before reading the summary.\n\nRead to know what decisions it made. What did it decide for you?\n\nCraft your prompt. How you write what you prompt shows how much you understood the problem.\n\nSet a bar, and stick to it. If you wouldn't put your name on it, it doesn't go out.\n\nKeep yourself in the game by manually applying the skills that matter. One thing you could do: Before you ask, write down what you think will happen, and after the agent is done, write down one thing it didn't check. Let me know if that changes the way you read the output. Think independently. Ask better questions. Take responsibility for the outcome.",
+      "kind": "original",
+      "theme": "AI时代的批判性思维",
+      "source_id": "0602d7c2-2be7-4f26-81e4-748963980640"
+    },
+    {
+      "id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "title": "Offloading the Work, Not the Judgement",
+      "body": "As AI agents take over more routine work, a software engineer who describes himself as an enthusiast warns of a paradox: the better the tools become, the harder it is to keep thinking critically. Scrutiny once happened in the interval between a question and its answer; now that interval lasts seconds, and because obvious blunders are rarer, most outputs look polished and correct enough to escape a second glance.\n\nHe distinguishes three stages along a spectrum. In the first, a user delegates a task but still owns the result. In the second, the machine's output simply becomes the user's next input, no longer a hypothesis to be tested. In the third, which he calls ‘cognitive surrender’, the output quietly becomes the user's own and no checking seems necessary. The slide is hard to notice, he argues, since each step feels reasonable: one reads a first answer carefully, skims the next, and eventually cannot explain a line when asked.\n\nHis remedies are practical rather than puritanical. He keeps delegation for cases where mistakes are cheap, such as picking a hotel for a recording session, but retains the reasoning where others must live with the consequences. He writes down a guess before consulting an agent, asks what would have to be true for an answer to be wrong, and treats a green test as proof of one narrow property, not of overall soundness. A test written with the same mistake as the code, he points out, will pass.\n\nWhy bother, if models will soon detect what humans now catch? Because, he replies, someone remains responsible for what ships. The work and much of the auditing may be handed over; the accountability may not. Whether his habits suffice is open to debate, since they rest largely on his own experience, but his central claim is hard to dismiss: an assistant that never tires makes the user's attention, rather than the machine's output, the scarce resource.",
+      "kind": "adapted",
+      "theme": "AI代理与批判性思维",
+      "source_id": "0602d7c2-2be7-4f26-81e4-748963980640",
+      "original_article_id": "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "8d5bb8e8-35b7-494b-b1b9-3ef7cef69dbe",
+      "expression": "offload",
+      "lemma": "offload",
+      "part_of_speech": "verb",
+      "phonetic": "/ˌɒfˈləʊd/",
+      "english_definition": "to pass a task or burden to someone or something else",
+      "meaning": "卸给；把（任务）转交出去",
+      "original_sentence": "My goal is to help you maintain critical thinking in a world where it's easy to offload anything to an agent.",
+      "sentence_translation": "我的目标是帮助你在一个人人都很容易把任何事情交给智能体处理的世界里，保持批判性思维。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "人工智能",
+        "认知"
+      ],
+      "difficulty": 3,
+      "collocations": [
+        "offload tasks onto",
+        "cognitive offloading"
+      ]
+    },
+    {
+      "id": "0832a80a-3521-4ba9-ad27-33a2643f886a",
+      "expression": "vigilance",
+      "lemma": "vigilance",
+      "part_of_speech": "noun",
+      "phonetic": "/ˈvɪdʒɪləns/",
+      "english_definition": "careful attention to possible danger or error",
+      "meaning": "警惕；警觉",
+      "original_sentence": "Getting fast, pleasant, often-correct answers is refreshing in a busy day, but that's also why it's easy to relax your vigilance.",
+      "sentence_translation": "又快又舒服、往往还正确的答案，在忙碌的一天里令人耳目一新，但这也正是你很容易放松警惕的原因。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "认知"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "relax your vigilance",
+        "constant vigilance"
+      ]
+    },
+    {
+      "id": "6199a619-439e-4b35-b66d-07c22503d6eb",
+      "expression": "deferral",
+      "lemma": "deferral",
+      "part_of_speech": "noun",
+      "phonetic": "/dɪˈfɜːrəl/",
+      "english_definition": "here, the act of yielding to another's judgement (not postponement)",
+      "meaning": "听从；服从他人判断（此处并非“推迟”）",
+      "original_sentence": "In the middle: deferral, where the output of the tool becomes your new input; the result has ceased to be a hypothesis.",
+      "sentence_translation": "中间层是听从（deferral）：工具的输出成为你新的输入；结果已不再是一个有待检验的假设。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "认知",
+        "AI"
+      ],
+      "difficulty": 5,
+      "collocations": [
+        "deferral to authority"
+      ]
+    },
+    {
+      "id": "811b46e1-4170-4dbd-839c-b2b931343575",
+      "expression": "surrendered",
+      "lemma": "surrender",
+      "part_of_speech": "verb (past participle)",
+      "phonetic": "/səˈrendəd/",
+      "english_definition": "gave up control or responsibility to someone or something else",
+      "meaning": "拱手交出；放弃（控制权、判断权）",
+      "original_sentence": "If you can't explain the answer, even with an agent's help, you've surrendered it.",
+      "sentence_translation": "如果你无法解释答案，即使借助智能体也不行，那你就已经把它拱手交出了。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "认知"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "surrender control",
+        "cognitive surrender"
+      ]
+    },
+    {
+      "id": "51c69544-5809-4634-92cb-990c82f857a0",
+      "expression": "ceded",
+      "lemma": "cede",
+      "part_of_speech": "verb (past participle)",
+      "phonetic": "/ˈsiːdɪd/",
+      "english_definition": "gave up power, control or a right, often unwillingly",
+      "meaning": "让出；割让（权力、所有权）",
+      "original_sentence": "When you can't explain the answer to a question, even by way of your agent, you've ceded ownership.",
+      "sentence_translation": "当你无法解释某个问题的答案，即便借助你的智能体也不行时，你就已经让出了所有权。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "责任"
+      ],
+      "difficulty": 5,
+      "collocations": [
+        "cede control",
+        "cede ground"
+      ]
+    },
+    {
+      "id": "d0130096-88ba-495c-ac11-fb9a1c7bfea0",
+      "expression": "pristine",
+      "lemma": "pristine",
+      "part_of_speech": "adjective",
+      "phonetic": "/ˈprɪstiːn/",
+      "english_definition": "clean and unspoiled; here, appearing flawless on the surface",
+      "meaning": "一尘不染的；（此处）表面完美无瑕的",
+      "original_sentence": "The codebase looks pristine and the tests pass.",
+      "sentence_translation": "代码库看起来完美无瑕，测试也全部通过。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "软件"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "in pristine condition"
+      ]
+    },
+    {
+      "id": "c89bb2ad-e314-4be3-9587-0c72112ff861",
+      "expression": "signed off on",
+      "lemma": "sign off on",
+      "part_of_speech": "phrasal verb",
+      "phonetic": "/ˌsaɪnd ˈɒf ɒn/",
+      "english_definition": "formally approved something",
+      "meaning": "正式批准；签字同意",
+      "original_sentence": "The same applies when you've read the table of contents of a strategy doc or spec and signed off on it.",
+      "sentence_translation": "当你只读了一份战略文档或规格说明的目录就签字批准时，情况也是如此。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "职场"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "sign off on a plan"
+      ]
+    },
+    {
+      "id": "23057e52-da88-4c91-b83a-0d9bcabed0da",
+      "expression": "rationalize",
+      "lemma": "rationalize",
+      "part_of_speech": "verb",
+      "phonetic": "/ˈræʃnəlaɪz/",
+      "english_definition": "to invent reasonable-sounding reasons to justify an act or outcome",
+      "meaning": "自圆其说；为（结果）找借口",
+      "original_sentence": "Define \"verified\" upfront, because post-facto, you'll rationalize any outcome.",
+      "sentence_translation": "要事先定义什么叫“已验证”，因为事后你会为任何结果找到自圆其说的理由。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "心理"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "rationalize a decision"
+      ]
+    },
+    {
+      "id": "fa8e12a8-fedb-4a8c-afec-6652f78456ad",
+      "expression": "tangible",
+      "lemma": "tangible",
+      "part_of_speech": "adjective",
+      "phonetic": "/ˈtændʒəbl/",
+      "english_definition": "real and concrete; able to be shown or measured",
+      "meaning": "实实在在的；可衡量的",
+      "original_sentence": "The finish line for agent work should be something tangible: a test passing, a screenshot, a log or trace.",
+      "sentence_translation": "智能体工作的终点线应当是某种实实在在的东西：一次通过的测试、一张截图、一份日志或追踪记录。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "验证"
+      ],
+      "difficulty": 3,
+      "collocations": [
+        "tangible evidence",
+        "tangible results"
+      ]
+    },
+    {
+      "id": "bab91e3b-151d-40e9-be4b-bd2c0141e9a1",
+      "expression": "baking",
+      "lemma": "bake into",
+      "part_of_speech": "phrasal verb",
+      "phonetic": "/ˈbeɪkɪŋ/",
+      "english_definition": "building something into a system or process so that it is always part of it",
+      "meaning": "内置；把……固化进（流程、系统）",
+      "original_sentence": "Claude Code can also self-critique (via a subagent in a fresh context) its own work as a sanity check, and it's worth baking that into the loop so it runs every time, not just when you remember.",
+      "sentence_translation": "Claude Code 还可以（通过全新上下文中的子智能体）对自己的工作进行自我审查，作为一次合理性检查，值得把它嵌入流程，让它每次都运行，而不是只在你想起来时才运行。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "软件",
+        "流程"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "bake into the process"
+      ]
+    },
+    {
+      "id": "91836fe8-b518-4e4c-973b-bb12eec88a50",
+      "expression": "sanity check",
+      "lemma": "sanity check",
+      "part_of_speech": "noun phrase",
+      "phonetic": "/ˈsænəti tʃek/",
+      "english_definition": "a quick test to see whether a result is reasonable",
+      "meaning": "合理性检查；快速核对",
+      "original_sentence": "Claude Code can also self-critique (via a subagent in a fresh context) its own work as a sanity check, and it's worth baking that into the loop so it runs every time, not just when you remember.",
+      "sentence_translation": "Claude Code 还可以（通过全新上下文中的子智能体）对自己的工作进行自我审查，作为一次合理性检查，值得把它嵌入流程，让它每次都运行，而不是只在你想起来时才运行。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "验证"
+      ],
+      "difficulty": 3,
+      "collocations": [
+        "run a sanity check"
+      ]
+    },
+    {
+      "id": "35167a67-3a51-4017-8e09-f95feb32905b",
+      "expression": "synthesized",
+      "lemma": "synthesize",
+      "part_of_speech": "verb (past participle)",
+      "phonetic": "/ˈsɪnθəsaɪzd/",
+      "english_definition": "combined separate pieces of information into a coherent whole",
+      "meaning": "综合；归纳整合",
+      "original_sentence": "If an agent has synthesized fifty customer calls for you, or a competitive analysis, check a couple of the source documents to make sure the summary is accurate.",
+      "sentence_translation": "如果智能体为你综合了五十通客户电话或一份竞品分析，请核对几份原始文档，确保摘要准确。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "研究方法"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "synthesize information"
+      ]
+    },
+    {
+      "id": "2911a501-e0b2-4b5c-b45b-48ea6246b8c6",
+      "expression": "answerability",
+      "lemma": "answerability",
+      "part_of_speech": "noun",
+      "phonetic": "/ˌɑːnsərəˈbɪləti/",
+      "english_definition": "the state of being responsible and able to justify one's actions",
+      "meaning": "可问责性；担责能力",
+      "original_sentence": "I believe that this is the bar for answerability.",
+      "sentence_translation": "我相信，这就是可问责性的标准。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "责任"
+      ],
+      "difficulty": 5,
+      "collocations": [
+        "the bar for answerability"
+      ]
+    },
+    {
+      "id": "d317c6b9-08b7-436a-9131-e8a07746ebc4",
+      "expression": "bullish",
+      "lemma": "bullish",
+      "part_of_speech": "adjective",
+      "phonetic": "/ˈbʊlɪʃ/",
+      "english_definition": "optimistic about the future of something (from the financial sense of rising prices)",
+      "meaning": "看好的；乐观的（源自金融“看涨”）",
+      "original_sentence": "If you're as bullish on the future of this space as many people around me are, you've probably had this thought for a couple of sections.",
+      "sentence_translation": "如果你和我身边许多人一样，对这个领域的未来非常看好，那么你在前面几节里很可能已经冒出过这个念头。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "科技",
+        "态度"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "bullish on"
+      ]
+    },
+    {
+      "id": "2e6dfa30-03ea-4430-bf4e-c755e70b6c41",
+      "expression": "calibrated",
+      "lemma": "calibrate",
+      "part_of_speech": "verb (past participle)",
+      "phonetic": "/ˈkælɪbreɪtɪd/",
+      "english_definition": "adjusted so that one's level of trust matches how reliable something actually is",
+      "meaning": "校准的；使（信任度）与实际可靠性相匹配",
+      "original_sentence": "Part of staying calibrated is reviewing the work, because what the models get wrong keeps changing.",
+      "sentence_translation": "要保持校准，一部分就在于审查工作成果，因为模型会出错的地方一直在变。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "认知"
+      ],
+      "difficulty": 5,
+      "collocations": [
+        "well calibrated",
+        "calibrate trust"
+      ]
+    },
+    {
+      "id": "aee5b48f-76b2-4a82-999a-0d8afce1c10c",
+      "expression": "amplification",
+      "lemma": "amplification",
+      "part_of_speech": "noun",
+      "phonetic": "/ˌæmplɪfɪˈkeɪʃn/",
+      "english_definition": "the process of strengthening or enlarging an effect",
+      "meaning": "放大；增强",
+      "original_sentence": "In the latter case, you're in a virtuous cycle of mutual amplification: your prompts sharpen your output, sharpen your next prompt and sharpen your mental model of the problem.",
+      "sentence_translation": "在后一种情况下，你处于相互放大的良性循环中：你的提示词让你的产出更精准，进而让下一个提示词更精准，也让你对问题的心智模型更清晰。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "人机协作"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "a virtuous cycle",
+        "mutual amplification"
+      ]
+    },
+    {
+      "id": "3ad6b83f-4b15-4ee3-8f71-358564855679",
+      "expression": "atrophy",
+      "lemma": "atrophy",
+      "part_of_speech": "verb",
+      "phonetic": "/ˈætrəfi/",
+      "english_definition": "to waste away or weaken through lack of use",
+      "meaning": "萎缩；（能力）退化",
+      "original_sentence": "Anthropic's own research on its engineers and researchers  as the paradox of supervision: \"supervising Claude requires the very coding skills that may atrophy from AI overuse.\"",
+      "sentence_translation": "Anthropic 针对自家工程师和研究人员的研究（原文此处缺词）将其称为监督悖论：“监督 Claude 需要的恰恰是那些可能因过度使用 AI 而退化的编码技能。”",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "技能"
+      ],
+      "difficulty": 5,
+      "collocations": [
+        "muscles atrophy",
+        "skills atrophy"
+      ]
+    },
+    {
+      "id": "5ab9a688-161a-4490-bdc8-dea717bfc53c",
+      "expression": "line item",
+      "lemma": "line item",
+      "part_of_speech": "noun phrase",
+      "phonetic": "/ˈlaɪn ˌaɪtəm/",
+      "english_definition": "a separate entry in a budget, plan or schedule",
+      "meaning": "（预算、计划中的）单独条目",
+      "original_sentence": "It isn't free, so schedule it as a line item and you'll actually get it done.",
+      "sentence_translation": "它不是免费的，所以把它当作一个单独的事项排进日程，你才会真的做完。",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "时间管理"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "a budget line item"
+      ]
+    },
+    {
+      "id": "760dde16-fb5e-441f-a8bb-557a457e77e5",
+      "expression": "paradox",
+      "lemma": "paradox",
+      "part_of_speech": "noun",
+      "phonetic": "/ˈpærədɒks/",
+      "english_definition": "a situation that seems contradictory yet may be true",
+      "meaning": "悖论；似非而是的情形",
+      "original_sentence": "As AI agents take over more routine work, a software engineer who describes himself as an enthusiast warns of a paradox: the better the tools become, the harder it is to keep thinking critically.",
+      "sentence_translation": "随着 AI 智能体接手更多日常工作，一位自称热衷于此的软件工程师警告说存在一个悖论：工具越好，就越难保持批判性思考。",
+      "source_article_ids": [
+        "ff59834b-a781-49c4-8322-630093c071b1"
+      ],
+      "topics": [
+        "论证"
+      ],
+      "difficulty": 4,
+      "collocations": [
+        "a paradox of"
+      ]
+    },
+    {
+      "id": "8a41eb22-c020-40e2-9633-a03a00cf7ec0",
+      "expression": "puritanical",
+      "lemma": "puritanical",
+      "part_of_speech": "adjective",
+      "phonetic": "/ˌpjʊərɪˈtænɪkl/",
+      "english_definition": "strict and severe about moral or behavioural rules",
+      "meaning": "苛刻守旧的；道德上过分严格的",
+      "original_sentence": "His remedies are practical rather than puritanical.",
+      "sentence_translation": "他的补救办法务实，而不苛刻守旧。",
+      "source_article_ids": [
+        "ff59834b-a781-49c4-8322-630093c071b1"
+      ],
+      "topics": [
+        "态度"
+      ],
+      "difficulty": 5,
+      "collocations": [
+        "puritanical attitudes"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "d8243e9a-db02-4b59-aeae-1a87caa1d54c",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The passage mainly argues that",
+      "options": [
+        {
+          "id": "A",
+          "text": "agentic tools should be used less in engineering teams."
+        },
+        {
+          "id": "B",
+          "text": "polished AI outputs are usually flawed."
+        },
+        {
+          "id": "C",
+          "text": "easy delegation to AI makes deliberate critical thinking more necessary."
+        },
+        {
+          "id": "D",
+          "text": "models will soon make human review obsolete."
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "首句点出悖论：工具越好，越难保持批判性思考；后文各段围绕如何在委托的同时保留判断与责任展开。",
+      "evidence": "the better the tools become, the harder it is to keep thinking critically",
+      "distractor_analysis": {
+        "A": "作者自称是这些工具的拥护者，并非主张少用。",
+        "B": "文中说的是明显错误变少、输出看起来足够好，并非通常有缺陷。",
+        "D": "文中作者强调人仍须为交付结果负责，与此相反。"
+      },
+      "tested_skill": "main idea",
+      "difficulty": 3
+    },
+    {
+      "id": "62e734e4-47fb-44f0-a6cd-f23907d62f98",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "According to the passage, errors are harder to catch now because",
+      "options": [
+        {
+          "id": "A",
+          "text": "agents work too slowly for users to follow."
+        },
+        {
+          "id": "B",
+          "text": "obvious blunders are rarer, so outputs seem good enough to skip checking."
+        },
+        {
+          "id": "C",
+          "text": "users no longer read any output at all."
+        },
+        {
+          "id": "D",
+          "text": "models deliberately hide their mistakes."
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "第一段给出原因：明显的错误更少，大多数输出看起来精致且基本正确，因此不会引起二次审视。",
+      "evidence": "because obvious blunders are rarer, most outputs look polished and correct enough to escape a second glance",
+      "distractor_analysis": {
+        "A": "文中说间隔缩短到几秒，而不是变慢。",
+        "C": "文中是逐渐懈怠，并非完全不读。",
+        "D": "文中没有提到模型故意隐藏错误。"
+      },
+      "tested_skill": "detail comprehension",
+      "difficulty": 2
+    },
+    {
+      "id": "cd1db234-12ba-4a7d-a539-9d1752d55306",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "Which of the following best illustrates what the essayist calls ‘cognitive surrender’?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A user delegates a task and carefully rereads the result."
+        },
+        {
+          "id": "B",
+          "text": "A user treats a machine's answer as a hypothesis to be tested."
+        },
+        {
+          "id": "C",
+          "text": "A user rewrites a vague request after poor results."
+        },
+        {
+          "id": "D",
+          "text": "A user approves an output he could not explain, having stopped checking."
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "第三阶段的特征是输出悄悄成为用户自己的，并且觉得无需检查；选项 D 符合“不会解释却已批准”。",
+      "evidence": "the output quietly becomes the user's own and no checking seems necessary",
+      "distractor_analysis": {
+        "A": "这是第一阶段（委托但保留所有权），不是放弃。",
+        "B": "这是良好的检验习惯，恰与 surrender 相反。",
+        "C": "与放弃判断无关。"
+      },
+      "tested_skill": "inference",
+      "difficulty": 4
+    },
+    {
+      "id": "0f36438c-46f3-4d0b-86cf-99ba741a1835",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "According to the essayist, the slide toward surrender is hard to notice because",
+      "options": [
+        {
+          "id": "A",
+          "text": "no single step seems unreasonable."
+        },
+        {
+          "id": "B",
+          "text": "no tool reports the change to the user."
+        },
+        {
+          "id": "C",
+          "text": "users deliberately conceal it from colleagues."
+        },
+        {
+          "id": "D",
+          "text": "it only happens after several years of use."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "第二段指出，每一步都显得合理：先认真读，再略读，最终无法解释某一行。",
+      "evidence": "since each step feels reasonable",
+      "distractor_analysis": {
+        "B": "文中并未提到工具会或不会报告。",
+        "C": "文中没有故意隐瞒的说法。",
+        "D": "文中强调的是逐步发生，没有限定数年。"
+      },
+      "tested_skill": "detail comprehension",
+      "difficulty": 3
+    },
+    {
+      "id": "8ea5e605-92c3-4bc2-9f25-9243f46aa3be",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The hotel example is used to show that",
+      "options": [
+        {
+          "id": "A",
+          "text": "reviews of hotels are unreliable guides."
+        },
+        {
+          "id": "B",
+          "text": "agents cannot judge personal preferences."
+        },
+        {
+          "id": "C",
+          "text": "delegation is acceptable when mistakes cost little."
+        },
+        {
+          "id": "D",
+          "text": "recording sessions demand special care."
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "第三段说明：错误代价低时可以委托（如选酒店），而后果由他人承担时则要保留推理。",
+      "evidence": "He keeps delegation for cases where mistakes are cheap, such as picking a hotel for a recording session",
+      "distractor_analysis": {
+        "A": "文中没有评价酒店评论的可靠性。",
+        "B": "文中说委托决策是成功的，并愿意再做。",
+        "D": "录制只是背景，不是重点。"
+      },
+      "tested_skill": "purpose of example",
+      "difficulty": 3
+    },
+    {
+      "id": "c1e7410b-1279-42f9-8b2c-cc0d8a7f8091",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "According to the passage, a passing test",
+      "options": [
+        {
+          "id": "A",
+          "text": "guarantees that the feature is correct."
+        },
+        {
+          "id": "B",
+          "text": "shows only one narrow property of the work."
+        },
+        {
+          "id": "C",
+          "text": "is worthless when an agent has written it."
+        },
+        {
+          "id": "D",
+          "text": "should replace human review altogether."
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "第三段：绿色测试只证明一个狭窄的性质，而非整体的可靠性。",
+      "evidence": "treats a green test as proof of one narrow property, not of overall soundness",
+      "distractor_analysis": {
+        "A": "作者明确说它只证明一种狭窄的性质，并不证明整体可靠。",
+        "C": "文中指出的是共同错误会使其通过，并非一概无价值。",
+        "D": "与全文保留人的判断和责任的主旨相悖。"
+      },
+      "tested_skill": "detail comprehension",
+      "difficulty": 3
+    },
+    {
+      "id": "a2af820a-79db-4502-bbc2-10e42e093590",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The author's closing comment suggests that the essayist's habits are",
+      "options": [
+        {
+          "id": "A",
+          "text": "useful but not yet conclusively shown to be sufficient."
+        },
+        {
+          "id": "B",
+          "text": "proven effective by controlled studies."
+        },
+        {
+          "id": "C",
+          "text": "harmful to productivity."
+        },
+        {
+          "id": "D",
+          "text": "too difficult for beginners to adopt."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "作者认为这些习惯是否足够尚有争议（基于个人经验），但其核心观点难以反驳，所以是“有用但未定论”。",
+      "evidence": "Whether his habits suffice is open to debate, since they rest largely on his own experience",
+      "distractor_analysis": {
+        "B": "文中说它们主要基于他个人经验，并非对照研究。",
+        "C": "文中没有这种说法。",
+        "D": "文中没有涉及初学者。"
+      },
+      "tested_skill": "author attitude",
+      "difficulty": 4
+    },
+    {
+      "id": "ea9fb57b-7c94-44a0-8547-315a784de046",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The word “puritanical” in paragraph 3 most nearly means",
+      "options": [
+        {
+          "id": "A",
+          "text": "highly technical."
+        },
+        {
+          "id": "B",
+          "text": "old-fashioned and unpopular."
+        },
+        {
+          "id": "C",
+          "text": "expensive to put into practice."
+        },
+        {
+          "id": "D",
+          "text": "overly strict about rules."
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "rather than 引出对比：务实的补救办法，而非过分严苛、禁欲式的做法。",
+      "evidence": "His remedies are practical rather than puritanical.",
+      "distractor_analysis": {
+        "A": "remedies 被说成 practical 而非 puritanical，对比的是务实与严苛，不是技术性。",
+        "B": "puritanical 常有“守旧”联想，但此处核心是“过分苛刻”，且语境没有谈流行度。",
+        "C": "文中没有谈成本。"
+      },
+      "tested_skill": "vocabulary in context",
+      "difficulty": 5
+    },
+    {
+      "id": "53b13eaa-08f8-4751-83f1-ea3a43c43b67",
+      "article_id": "ff59834b-a781-49c4-8322-630093c071b1",
+      "type": "reading_single_choice",
+      "provenance": "original_simulation",
+      "stem": "The essayist's reply to the claim that models will soon detect errors better is that",
+      "options": [
+        {
+          "id": "A",
+          "text": "human skills will not weaken with disuse."
+        },
+        {
+          "id": "B",
+          "text": "someone must still answer for what is delivered."
+        },
+        {
+          "id": "C",
+          "text": "models can never detect errors reliably."
+        },
+        {
+          "id": "D",
+          "text": "auditing can only ever be done by humans."
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "第四段回应：即使检测可交给模型，仍需要有人对交付物负责；工作和大部分审核可交出，问责则不能。",
+      "evidence": "someone remains responsible for what ships",
+      "distractor_analysis": {
+        "A": "文中并未说技能不会退化，反而暗示需要保持。",
+        "C": "作者承认检测可交给智能体。",
+        "D": "文中说大部分审核可以交出去，只有问责不能。"
+      },
+      "tested_skill": "detail comprehension",
+      "difficulty": 4
+    }
+  ],
+  "writing_expressions": [
+    {
+      "id": "05d12c5c-13b2-4df8-a542-02b3b5294b79",
+      "expression": "stand behind",
+      "meaning": "为……负责；对……有信心并公开支持",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "责任",
+        "企业"
+      ],
+      "original_sentence": "When you're producing more than you can stand behind, you're no longer reviewing.",
+      "essay_sentence": "A responsible company should release only products it can stand behind.",
+      "translation": "一家负责任的公司应当只发布自己能够负责到底的产品。",
+      "usage_notes": "stand behind sb/sth，常与 can 连用，表示敢于为产品、结论或决定担保。"
+    },
+    {
+      "id": "c17e627e-e129-4993-98a0-d1b64063fab8",
+      "expression": "the more difficult it becomes",
+      "meaning": "越来越难",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "论证",
+        "科技"
+      ],
+      "original_sentence": "The more you use agentic workflows, the more difficult it becomes (though not in the way I think people expected): as the models improve, the percentage of obvious errors is lower.",
+      "essay_sentence": "The more information we have access to, the more carefully we must judge its reliability.",
+      "translation": "我们接触的信息越多，就越要谨慎地判断其可靠性。",
+      "usage_notes": "转用时为比较级结构 The more …, the more …（越……越……），前后两部分应保持平行。"
+    },
+    {
+      "id": "a2a3f856-0f44-40b2-a082-7a2716594126",
+      "expression": "Where the stakes are low",
+      "meaning": "在风险较低的场合",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "决策",
+        "教育"
+      ],
+      "original_sentence": "Where the stakes are low, feel free to delegate entirely.",
+      "essay_sentence": "Where the stakes are low, students may experiment freely with unfamiliar study methods.",
+      "translation": "在风险较低的场合，学生可以自由尝试不熟悉的学习方法。",
+      "usage_notes": "Where 引导条件状语，等同于 In situations where；与 where the stakes are high 形成对比。"
+    },
+    {
+      "id": "af6f829c-f62a-4b33-83af-de9995b2a7d1",
+      "expression": "Rather than reading every line",
+      "meaning": "而不是逐行阅读",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "论证",
+        "行为"
+      ],
+      "original_sentence": "Rather than reading every line, you'll be building these loops and reviewing the evidence.",
+      "essay_sentence": "Rather than banning smartphones, schools should teach students to use them wisely.",
+      "translation": "学校不应禁用智能手机，而应教会学生明智地使用。",
+      "usage_notes": "Rather than + 动名词置于句首，引出被替代的做法；主句给出更优方案。"
+    },
+    {
+      "id": "cd1efdca-8091-4005-9992-e511550251e1",
+      "expression": "but not the accountability",
+      "meaning": "但不能转移责任",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "责任",
+        "科技"
+      ],
+      "original_sentence": "You may offload the work and much of the auditing, but not the accountability.",
+      "essay_sentence": "Governments may borrow expertise from abroad, but not the responsibility for their own policies.",
+      "translation": "政府可以借用国外的专业知识，却不能借走对自身政策的责任。",
+      "usage_notes": "句型 You may A, but not B，以让步加限制的方式强调不可让渡的部分。"
+    },
+    {
+      "id": "04c52202-939e-4185-b8c3-7bb9e1009c39",
+      "expression": "is no longer a useful signal",
+      "meaning": "不再是有用的信号",
+      "source_article_ids": [
+        "34ee1d54-005a-4dfa-b8ee-64319bd31e62"
+      ],
+      "topics": [
+        "信息",
+        "评价"
+      ],
+      "original_sentence": "Things are all coming out nicely formatted and confident, so polish is no longer a useful signal.",
+      "essay_sentence": "A famous brand name is no longer a reliable signal of quality.",
+      "translation": "知名品牌名称已不再是质量可靠的信号。",
+      "usage_notes": "signal of + 名词，表示某种迹象；换成 reliable 或 trustworthy 更适合作文。"
+    }
+  ]
+}
